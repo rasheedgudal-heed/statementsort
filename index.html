@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API and the waitlist form may be used. updated 2026-12-11 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
+<!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StatementSort: bank statement PDF to a categorised spreadsheet for Making Tax Digital</title>
@@ -29,6 +29,8 @@
 <a class="btn btn-secondary" href="#waitlist">Join the free waitlist</a>
 </div>
 <p class="fine">Pre-order today, or join the free waitlist below. Full refund if we don't launch.</p>
+<!-- updated 2026-12-12 product -->
+<p class="instant-link"><a href="#instant">Need one statement sorted now? £9, instant</a>. One statement, processed today, no subscription.</p>
 <div class="notice"><strong>Not tax advice. Not affiliated with HMRC.</strong>
 StatementSort is not affiliated with or endorsed by HMRC or any government body. It is not HMRC-recognised software and does not send anything to HMRC. Categories are suggestions only: you are responsible for your records and tax return. To send MTD quarterly updates you need <a href="https://makingtaxdigital.campaign.gov.uk/making-tax-digital-software" rel="noopener">HMRC-recognised software</a> (bridging software can work with spreadsheets).</div>
 </div>
@@ -59,15 +61,32 @@ StatementSort is not affiliated with or endorsed by HMRC or any government body.
 <div class="price feat"><div class="label">Founding member pre-order</div>
 <div class="amt">£19 <small>a quarter for your first year</small></div>
 <ul><li>Everything in the standard plan</li><li>Pay for your first quarter today</li><li>Then £29 a quarter, with a reminder before the price changes</li></ul>
-<a class="btn btn-primary paylink" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19</a></div>
+<a class="btn btn-primary paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19</a></div>
+<!-- updated 2026-12-12 product -->
+<div class="price"><div class="label">Founding annual pre-order</div>
+<div class="amt">£69 <small>for four quarters</small></div>
+<ul><li>Your first four quarters paid up front</li><li>Saves £7 against four quarters at £19</li><li>15 statements a quarter</li><li>Nothing renews automatically</li></ul>
+<a class="btn btn-primary paylink" data-plan="ss_founding_annual" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20annual%20pre-order%20(%C2%A369)">Pre-order for £69</a></div>
+<div class="price"><div class="label">Founding practice pre-order</div>
+<div class="amt">£99 <small>for your first quarter</small></div>
+<ul><li>For accountants and bookkeepers</li><li>One account, up to 10 clients</li><li>15 statements per client in the quarter</li><li>Label each statement with a client reference</li></ul>
+<a class="btn btn-primary paylink" data-plan="ss_practice" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20practice%20pre-order%20(%C2%A399)">Pre-order for £99</a></div>
 <div class="price"><div class="label">Standard (after launch)</div>
 <div class="amt">£29 <small>a quarter</small></div>
 <ul><li>Or £9 a month</li><li>Statement to categorised spreadsheet</li><li>Balance check on every statement</li><li>Excel and CSV download</li><li>Cancel any time</li></ul>
 <a class="btn btn-secondary" href="#waitlist">Join the waitlist</a></div>
 </div>
-<p class="fine">Prices include VAT if applicable. Accountant or bookkeeper? Tell us on the waitlist form and we'll share practice pricing.</p>
+<!-- updated 2026-12-12 product -->
+<p class="fine">Heedifi Ltd is not VAT registered; no VAT is charged.</p>
 <div class="terms"><strong>How the founding member pre-order works</strong>
-<ul><li>You pay £19 for your first quarter today on Revolut's secure checkout page.</li><li>We expect to launch by 22 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>Your founding price of £19 a quarter applies for your first four quarters. We will email you before the price changes, and you can cancel at any time.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
+<ul><li>You pay today on Revolut's secure checkout page: £19 for your first quarter, £69 for your first four quarters, or £99 for a practice's first quarter.</li><li>We expect to launch by 22 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>Your founding price of £19 a quarter applies for your first four quarters (the £69 annual pre-order covers all four). We will email you before the price changes, and you can cancel at any time.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
+<!-- updated 2026-12-12 product -->
+<div class="instant" id="instant">
+<h3>Need one statement sorted now? £9, instant</h3>
+<p>Not a pre-order and not a subscription: pay £9 once and use StatementSort straight away, even before launch. We email you a sign-in link as soon as your payment is confirmed. Upload one statement (up to 15 pages) and download the categorised spreadsheet.</p>
+<ul><li>If we can't read your statement reliably, your credit isn't used</li><li>You ask us to process it now, so once it's processed you can't cancel (see <a href="terms.html#single">terms, section 14</a>)</li><li>Need more? Buy another from inside the app</li></ul>
+<a class="btn btn-secondary paylink" data-plan="ss_single" href="mailto:info@heedifi.com?subject=StatementSort%20single%20statement%20(%C2%A39)">Buy one statement for £9</a>
+</div>
 </div></section>
 
 <section aria-labelledby="faq"><div class="wrap">
@@ -89,8 +108,11 @@ StatementSort is not affiliated with or endorsed by HMRC or any government body.
 <input type="text" id="wl-bank" name="banks" autocomplete="off"></div>
 <div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
 <label for="wl-consent">Email me about StatementSort's launch, the founding offer and MTD quarterly deadlines. I can unsubscribe at any time. See the <a href="privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
 <button class="btn btn-primary" type="submit">Join the waitlist</button>
 </form>
+<!-- updated 2026-12-12 product -->
+<p class="fine">We'll send you an email to confirm your address first. You're only on the list once you confirm.</p>
 </div></section>
 </main>
 

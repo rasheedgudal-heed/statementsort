@@ -141,3 +141,6 @@ footer p{margin:.4rem 0}
 .raw-wrap{max-height:26rem;overflow:auto}
 .raw-lines{margin:0;padding:.6rem .8rem .6rem 3.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .raw-lines li{padding:.05rem 0}
+.buy-more{margin-top:.75rem}
+.buy-more .actions{margin:.5rem 0}
+ul.clients{margin:.25rem 0 .75rem;padding-left:1.25rem}

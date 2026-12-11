@@ -78,7 +78,15 @@ footer p{margin:.4rem 0}
  .steps li{padding:3.4rem 1rem 1rem 1rem}
  .steps li::before{top:1rem;left:1rem}
  .facts{grid-template-columns:repeat(2,1fr)}
- .prices{grid-template-columns:repeat(2,1fr)}
+ .prices{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
  .prices.three{grid-template-columns:repeat(3,1fr)}
  .wrap.wide{max-width:60rem}
 }
+/* updated 2026-12-12 product: single statement offer, waitlist errors */
+.instant{background:#fff;border:2px dashed var(--accent);border-radius:.75rem;padding:1.2rem;margin-top:1.2rem}
+.instant h3{margin:0 0 .5rem}
+.instant ul{padding-left:1.1rem;margin:.5rem 0 1rem}
+.instant-link{font-size:.95rem;margin:.4rem 0 0}
+.instant-link a{font-weight:700}
+.wl-error{color:#b42318;font-weight:600;margin:0}
+.wl-error:empty{display:none}

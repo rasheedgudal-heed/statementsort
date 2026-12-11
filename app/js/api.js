@@ -20,7 +20,9 @@ export function getEmail() { return store.get(EMAIL_KEY); }
 export function clearSession() { store.remove(TOKEN_KEY); store.remove(EMAIL_KEY); }
 
 export class ApiError extends Error {
-  constructor(status, code, message) { super(message || code || 'Request failed'); this.status = status; this.code = code; }
+  // data: the error object from the API ({code, message, ...}), which can carry extra fields such as
+  // buy_more (single-statement credits) or consent (the wording to show for start_consent_required).
+  constructor(status, code, message, data = null) { super(message || code || 'Request failed'); this.status = status; this.code = code; this.data = data; }
 }
 
 async function request(method, path, body, { auth = true, signal } = {}) {
@@ -56,7 +58,7 @@ async function request(method, path, body, { auth = true, signal } = {}) {
     // backend error body: { error: { code, message } } (a plain string code is accepted too)
     const e = data && data.error;
     const code = (e && typeof e === 'object' ? e.code : e) || 'http_' + status;
-    throw new ApiError(status, code, e && typeof e === 'object' ? e.message : undefined);
+    throw new ApiError(status, code, e && typeof e === 'object' ? e.message : undefined, e && typeof e === 'object' ? e : null);
   }
   return data;
 }
@@ -76,6 +78,8 @@ export const api = {
   deleteAccount: async () => { await request('DELETE', '/me'); clearSession(); },
   categorise: (payload, opts) => request('POST', '/ss/categorise', payload, opts),
   usage: () => request('GET', '/ss/usage'),
+  // Buy another single statement (£9): creates a Revolut checkout and returns {checkout_url}.
+  checkout: (body) => request('POST', '/checkout', body, { auth: false }),
   // records that the customer asked to start now (14-day cancellation rules), see POST /me/start
   start: (consentVersion) => request('POST', '/me/start', { product: PRODUCT, confirm: true, ...(consentVersion ? { consent_version: consentVersion } : {}) }),
 };
