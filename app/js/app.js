@@ -16,7 +16,7 @@ import { accessSummary, validClientLabel, usageLine, buyMoreBody, SINGLE_PRICE_T
 
 // Consumer Contracts Regulations wording (see heedifi-api src/consent.js for why the services
 // formulation is used). The API sends the current text with GET /me; this copy is the fallback.
-const START_TEXT = 'I want to start using StatementSort now. I understand that if I cancel within 14 days I may be charged for what I have used, and that I lose my right to cancel once the service has been fully provided.';
+const START_TEXT = 'I want to start using StatementSort now.';
 
 const main = document.getElementById('main');
 const state = { statement: null, flash: null, firstRender: true };
@@ -234,7 +234,7 @@ function uploadView() {
   const startId = id('start');
   const startBox = h('input', { type: 'checkbox', id: startId });
   const startLabel = h('span', null, ' ' + START_TEXT);
-  const startHint = h('p', { class: 'hint' }, 'We will email you a copy of this confirmation. If you would rather keep your full right to cancel, wait until 14 days after your order before you start.');
+  const startHint = h('p', { class: 'hint' }, 'We will email you a copy of this confirmation. Starting now does not affect your refund: if you cancel within 14 days of your order, you get a full refund, even after you have started.');
   const startField = h('div', { class: 'field consent', hidden: true },
     h('label', { for: startId }, startBox, startLabel),
     startHint);
@@ -257,7 +257,7 @@ function uploadView() {
     const credit = c && /single/.test(String(c.version || ''));
     startHint.textContent = credit
       ? "We will email you a copy of this confirmation. You can still cancel for a full refund until your statement is processed."
-      : 'We will email you a copy of this confirmation. If you would rather keep your full right to cancel, wait until 14 days after your order before you start.';
+      : 'We will email you a copy of this confirmation. Starting now does not affect your refund: if you cancel within 14 days of your order, you get a full refund, even after you have started.';
   };
   const meReady = Promise.allSettled([api.me(), api.usage()]).then(([m, u]) => {
     if (m.status === 'rejected') return;

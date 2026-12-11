@@ -63,7 +63,7 @@ const store = {
 // ?demo=1&demo_plan=single (a £9 statement credit) or demo_plan=practice (accountants' plan);
 // anything else is the founding quarterly subscription.
 const DEMO_PLAN = (() => { try { return new URLSearchParams(location.search).get('demo_plan') || ''; } catch { return ''; } })();
-const SUB_CONSENT = { version: 'ccr-service-2026-12-11', text: 'I want to start using StatementSort now. I understand that if I cancel within 14 days I may be charged for what I have used, and that I lose my right to cancel once the service has been fully provided.' };
+const SUB_CONSENT = { version: 'ccr-service-2026-12-12', text: 'I want to start using StatementSort now.' };
 const CREDIT_CONSENT = { version: 'ccr-single-2026-12-12', text: "I want my statement processed now. I understand that the service will be fully performed as soon as my statement is processed, and that I will then lose my right to cancel. If the statement can't be read reliably, my credit is not used." };
 const BUY_MORE = { plan: 'ss_single', amount: 900, currency: 'GBP' };
 const credits = {

@@ -48,4 +48,15 @@ Every "Pre-order" button (`a.paylink`) keeps the static Revolut payment link as 
 
 ## Privacy notice and terms (updated 2026-12-11)
 
-Sections changed after security and GDPR review 1 are marked `<!-- updated 2026-12-11 product -->` in `privacy.html`, `terms.html`, `index.html`. Lines marked `CONFIRM` are for Ops to check before publishing. On narrow screens the privacy tables stack (`table.stack` with `data-label` cells) instead of scrolling sideways.
+Sections changed after security and GDPR review 1 are marked `<!-- updated 2026-12-11 product -->` in `privacy.html`, `terms.html`, `index.html`. The `CONFIRM` lines for Ops were all resolved by the Ops review of 12 Dec 2026 (below) and removed. On narrow screens the privacy tables stack (`table.stack` with `data-label` cells) instead of scrolling sideways.
+
+## Ops review of privacy and terms (12 Dec 2026)
+
+Final decisions, applied to `privacy.html`, `terms.html`, `index.html`, `thanks/index.html` and the app (`app/` re-copied from the app source):
+
+- **ICO:** no registration number is published. The privacy notice says "Heedifi Ltd has paid the data protection fee to the Information Commissioner's Office (ICO)."
+- **Hosting:** GitHub Pages. GitHub, Inc. (US) is in the providers table (it receives visitors' IP addresses in its server logs when serving the pages) and in the international transfers sentence.
+- **Transfers:** Resend is certified under the EU-US Data Privacy Framework and its UK Extension (stated). Cloudflare, Google and GitHub, and Anthropic, keep the either/or safeguard (UK Addendum to the EU SCCs, or the UK Extension to the DPF where certified). Notion is no longer listed as a recipient: it is mentioned only as an internal tool that receives no customer personal data.
+- **Workers Logs retention:** "up to 7 days".
+- **Security:** "strong, unique passwords, with two-step verification on our key accounts as we enable it".
+- **Cancellation:** full refund for any cancellation within the 14 days, even after the customer asked to start, with no pro-rata charge, for StatementSort quarter, annual and practice plans (single £9 statements keep their own wording in section 14: no cancellation once processed). Terms section 6 rewritten (also sections 7 and 8, the short version, the landing page's pre-order box and the thanks page). The start-now box now says exactly "I want to start using StatementSort now." (API consent version `ccr-service-2026-12-12`).

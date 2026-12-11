@@ -27,7 +27,8 @@
 <h2 id="who">1. Who we are</h2>
 <p>StatementSort is run by <strong>Heedifi Ltd</strong>, registered in England and Wales (company no. 17588604), registered office 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is the controller of your personal data, which means we decide how it is used and are responsible for it.</p>
 <p>Questions or requests about your data: email <a href="mailto:info@heedifi.com">info@heedifi.com</a>.</p>
-<!-- CONFIRM ICO DATA PROTECTION FEE / REGISTRATION NUMBER (add it here if registered) -->
+<!-- updated 2026-12-12 product -->
+<p>Heedifi Ltd has paid the data protection fee to the Information Commissioner's Office (ICO).</p>
 <!-- updated 2026-12-11 product -->
 <h2 id="what">2. What we collect, why, and our lawful basis</h2>
 <div class="table-wrap"><table class="stack" aria-label="What we collect">
@@ -56,8 +57,8 @@
 <p>To count visits, the website's public pages (not the app) use <strong>Cloudflare Web Analytics</strong>, a cookieless analytics service. It counts visits in aggregate (for example, which pages are viewed, the website that linked to the page, and the type of browser and device), so we can see how many people visit and which pages they use. It sets no cookies, does not store anything on your device and does not identify or follow individual visitors. Your browser sends the count to Cloudflare, which sees your IP address as part of that connection. We use it because we have a <strong>legitimate interest</strong> in understanding how the website is used.</p>
 <p>The other "tracking" is the traffic source field described above: if the link you followed contains a campaign tag (for example <code>?utm_source=…</code> or <code>?ref=…</code>), the page copies that tag into the waitlist form. It is only sent to us if you submit the form, or if you press a pre-order button: the page then sends the product and the campaign tag (<code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code>) to our checkout service to open the payment page.</p>
 <p>The payment page is run by Revolut, not by us. Revolut may use its own cookies on that page, as set out in Revolut's own privacy and cookie notices.</p>
-<p>The website is hosted on GitHub Pages, which may keep short-term technical logs (such as IP address and browser type) to keep the site secure and working.</p>
-<!-- CONFIRM HOSTING PROVIDER: GitHub Pages assumed for the public pages -->
+<!-- updated 2026-12-12 product -->
+<p>The website's public pages are hosted on GitHub Pages, run by GitHub, Inc. in the US. When it serves the pages, GitHub receives your IP address in its server logs (with technical details such as your browser type), which it keeps for a short time to keep the site secure and working (see section 4).</p>
 <!-- updated 2026-12-11 product -->
 <h2 id="processors">4. Who helps us handle your data, and international transfers</h2>
 <p>We use a small number of providers, who act on our instructions as our processors, under written contracts, unless stated otherwise:</p>
@@ -70,10 +71,12 @@
 <tr><td data-label="Provider">Revolut</td><td data-label="What they do for us">Takes payments and makes refunds (Revolut Merchant API) and holds our business account. Revolut is also an independent controller for data it must keep under financial regulation (for example fraud prevention and anti-money-laundering checks), as its privacy notice explains.</td><td data-label="Where">UK and EEA. No transfer outside the UK and EEA by us.</td></tr>
 <!-- updated 2026-12-12 product -->
 <tr><td data-label="Provider">Google (Google Workspace and Google Forms)</td><td data-label="What they do for us">Hosts our email. Waitlist sign-ups now go to our own database (Cloudflare). Only if our service can't be reached when you press the button does the page send the same answers to our Google Form instead, directly from your browser (Google then also sees your IP address); we copy those into our database and delete them from Google. Sign-ups made through the Google Form before 12 December 2026 have been copied the same way.</td><td data-label="Where">US company.</td></tr>
-<tr><td data-label="Provider">Notion</td><td data-label="What they do for us">Holds our internal finance ledger. It contains business counterparties only, and no customer personal data.</td><td data-label="Where">US company.</td></tr>
+<!-- updated 2026-12-12 product -->
+<tr><td data-label="Provider">GitHub, Inc. (GitHub Pages)</td><td data-label="What they do for us">Hosts the website's public pages. When it serves the pages, it receives visitors' IP addresses in its server logs.</td><td data-label="Where">US company.</td></tr>
 </tbody></table></div>
-<p><strong>Transfers outside the UK.</strong> Where a provider in the US receives your personal data (Cloudflare, Resend, Google, Notion, Anthropic), we rely on the <strong>UK International Data Transfer Addendum to the EU Standard Contractual Clauses</strong> in our contract with that provider, or on the <strong>UK Extension to the EU-US Data Privacy Framework</strong> where the recipient is certified under it. To get a copy of the safeguard for a provider, email <a href="mailto:info@heedifi.com">info@heedifi.com</a>.</p>
-<!-- CONFIRM per provider which safeguard applies (DPF/UK Extension certification or IDTA Addendum in its DPA) before relying on this list -->
+<!-- updated 2026-12-12 product -->
+<p><strong>Transfers outside the UK.</strong> <strong>Resend</strong> is certified under the <strong>EU-US Data Privacy Framework and its UK Extension</strong>, and we rely on that certification for the personal data Resend receives. Where another provider in the US receives your personal data (Cloudflare, Google, GitHub and Anthropic), we rely on the <strong>UK International Data Transfer Addendum to the EU Standard Contractual Clauses</strong> in our contract with that provider, or on the <strong>UK Extension to the EU-US Data Privacy Framework</strong> where the recipient is certified under it. To get a copy of the safeguard for a provider, email <a href="mailto:info@heedifi.com">info@heedifi.com</a>.</p>
+<p>We also use Notion as an internal tool for our own finance ledger. It holds business counterparties only and receives no customer personal data.</p>
 <p>We may also share data if the law requires it, for example with HMRC for tax purposes, or with professional advisers such as our accountant.</p>
 <!-- updated 2026-12-11 product -->
 <h2 id="retention">5. How long we keep it</h2>
@@ -85,15 +88,13 @@
 <li>Sign-in links: valid for 15 minutes and usable once; deleted 1 day after they expire. Sessions: end 7 days after you last used the app (and at most 30 days after you signed in), when you sign out, or when your account is deleted.</li>
 <li>Payment records (orders and refunds, including your email address): <strong>6 years from the order date</strong>, because tax law requires it. They are kept even after your account is deleted; the link to the account is removed.</li>
 <li>Email log: 400 days, or until your account is deleted. Unsubscribe records: until your account is deleted, or until you switch those emails back on.</li>
-<li>Rate-limit counters: about 2 days. Error logs: a short period set by Cloudflare (a few days).</li>
+<li>Rate-limit counters: about 2 days. Error logs (Cloudflare Workers Logs): up to 7 days.</li>
 <li>Emails with you: as long as we need them to deal with your request, and no longer than 6 years if they relate to a payment.</li>
 <li>Our bookkeeping records: 6 years.</li>
 </ul>
-<!-- CONFIRM: Workers Logs retention on the Cloudflare plan in use -->
 <!-- updated 2026-12-11 product -->
 <h2 id="security">6. Keeping it safe</h2>
-<p>Data is sent over encrypted connections. We store only one-way hashes of sign-in links and session tokens, and keyed hashes of IP addresses for rate limiting. The app and website use a strict Content-Security-Policy so that only our own code runs on them. Access to customer and payment records is limited to the people at Heedifi Ltd who need it, and our accounts are protected with strong passwords and two-step verification.</p>
-<!-- CONFIRM: two-step verification is on for the Google Workspace, Cloudflare and Revolut Business accounts -->
+<p>Data is sent over encrypted connections. We store only one-way hashes of sign-in links and session tokens, and keyed hashes of IP addresses for rate limiting. The app and website use a strict Content-Security-Policy so that only our own code runs on them. Access to customer and payment records is limited to the people at Heedifi Ltd who need it, and our accounts are protected with strong, unique passwords, with two-step verification on our key accounts as we enable it.</p>
 <!-- updated 2026-12-11 product -->
 <h2 id="rights">7. Your rights</h2>
 <p>Under UK data protection law (the UK GDPR and the Data Protection Act 2018) you have the right to:</p>
