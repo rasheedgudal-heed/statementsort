@@ -101,6 +101,7 @@ footer p{margin:.4rem 0}
 .updated{font-size:.85rem;color:#5a616b;margin:0 0 1rem}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 .4rem}
 .tw table{min-width:30rem}
+pre:focus-visible,.tw:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 caption{text-align:left;font-weight:700;padding:0 0 .5rem}
 .widget{background:#fff;border:2px solid var(--accent);border-radius:.75rem;padding:1.2rem;margin:1rem 0}
 .widget label{font-weight:700;display:block;margin-bottom:.35rem}
@@ -207,7 +208,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 <section aria-labelledby="deadlines"><div class="wrap">
 <h2 id="deadlines">Quarterly periods and deadlines for 2026 to 2027</h2>
 <p>These are the standard update periods, for accounting periods that match the tax year (6 April to 5 April).</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="MTD for Income Tax standard update periods, 2026 to 2027"><table>
 <caption>MTD for Income Tax standard update periods, 2026 to 2027</caption>
 <thead><tr><th scope="col">Update</th><th scope="col">Quarter covers</th><th scope="col">Year-to-date period sent</th><th scope="col">Deadline</th></tr></thead>
 <tbody>
@@ -228,7 +229,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 <section aria-labelledby="who"><div class="wrap">
 <h2 id="who">Who has to join, and when</h2>
 <p>MTD for Income Tax applies to sole traders and landlords registered for Self Assessment with self-employment or property income. Whether you join depends on your <strong>qualifying income</strong>: your total self-employment and property income before expenses, taken from an earlier tax return.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="When you must start using MTD for Income Tax"><table>
 <caption>When you must start using MTD for Income Tax</caption>
 <thead><tr><th scope="col">Qualifying income over</th><th scope="col">Based on your tax return for</th><th scope="col">You start from</th></tr></thead>
 <tbody>
@@ -254,7 +255,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 <ol>
 <li><p><strong>Get your statements in the best format available.</strong> Many banks let you download transactions as CSV from online banking. That's the easiest starting point. If you only get PDF statements, you'll need to copy the transactions across (or use a tool that converts them).</p></li>
 <li><p><strong>Set up one sheet with one row per transaction.</strong> Use these columns:</p>
-<div class="tw"><table><caption>Suggested columns</caption><thead><tr><th scope="col">Column</th><th scope="col">Heading</th><th scope="col">What goes in it</th></tr></thead><tbody>
+<div class="tw" tabindex="0" role="region" aria-label="Suggested columns"><table><caption>Suggested columns</caption><thead><tr><th scope="col">Column</th><th scope="col">Heading</th><th scope="col">What goes in it</th></tr></thead><tbody>
 <tr><td>A</td><td>Date</td><td>Transaction date, as a real date (not text)</td></tr>
 <tr><td>B</td><td>Description</td><td>The payee or reference from the statement</td></tr>
 <tr><td>C</td><td>Money in</td><td>Amount received</td></tr>
@@ -267,7 +268,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 <li><p><strong>Mark personal and transfer rows.</strong> Set Source to "Personal" for anything that isn't business or rental. Transfers between your own accounts aren't income or expenses. For a payment that is partly business, split it into two rows and note why.</p></li>
 <li><p><strong>Choose a category for every business row.</strong> Add a drop-down (Data validation) on column E that lists the headings below, so spellings stay consistent and totals add up. If you have both self-employment and property income, keep them apart with column F.</p></li>
 <li><p><strong>Add a summary of year-to-date totals.</strong> Because each update is year to date, total each category from 6 April to the end of the current quarter. With category names in column I of a summary area, this formula totals property expenses up to 5 January 2027:</p>
-<pre><code>=SUMIFS($D:$D, $E:$E, I2, $F:$F, "UK property", $A:$A, "&gt;="&amp;DATE(2026,4,6), $A:$A, "&lt;="&amp;DATE(2027,1,5))</code></pre>
+<pre tabindex="0" aria-label="Example SUMIFS formula"><code>=SUMIFS($D:$D, $E:$E, I2, $F:$F, "UK property", $A:$A, "&gt;="&amp;DATE(2026,4,6), $A:$A, "&lt;="&amp;DATE(2027,1,5))</code></pre>
 <p>Use column C instead of D for income, and change "UK property" to "Self-employment" for your business.</p></li>
 <li><p><strong>Keep the evidence.</strong> The spreadsheet is your digital record, but keep receipts and invoices too, and note anything unusual in column G.</p></li>
 <li><p><strong>Connect your bridging software and review before each deadline.</strong> Let it read the spreadsheet, check the totals it shows against your summary, then send the update. Corrections go into your records and carry through to the next update.</p></li>
@@ -279,7 +280,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 <h2 id="categories">SA103 and SA105 categories to use</h2>
 <p>These are the headings on HMRC's 2026 Self Assessment pages. Your bridging software may use shorter labels for the same headings, so check its import template.</p>
 <h3>Self-employment (SA103F, full)</h3>
-<div class="tw"><table><caption>Self-employment income and expense headings</caption><thead><tr><th scope="col">Box</th><th scope="col">Heading</th></tr></thead><tbody>
+<div class="tw" tabindex="0" role="region" aria-label="Self-employment income and expense headings"><table><caption>Self-employment income and expense headings</caption><thead><tr><th scope="col">Box</th><th scope="col">Heading</th></tr></thead><tbody>
 <tr><td>15</td><td>Turnover: takings, fees, sales or money earned by your business</td></tr>
 <tr><td>16</td><td>Any other business income not included in box 15</td></tr>
 <tr><td>17</td><td>Cost of goods bought for resale or goods used</td></tr>
@@ -299,7 +300,7 @@ This guide is published by StatementSort (Heedifi Ltd). It is not affiliated wit
 </tbody></table></div>
 <p>The short form (SA103S) groups some of these together, for example "Interest and bank and credit card financial charges" and "Other allowable business expenses". Both forms say that if your annual turnover was below £90,000 you may just put your total expenses in one box.</p>
 <h3>UK property (SA105)</h3>
-<div class="tw"><table><caption>UK property income and expense headings</caption><thead><tr><th scope="col">Box</th><th scope="col">Heading</th></tr></thead><tbody>
+<div class="tw" tabindex="0" role="region" aria-label="UK property income and expense headings"><table><caption>UK property income and expense headings</caption><thead><tr><th scope="col">Box</th><th scope="col">Heading</th></tr></thead><tbody>
 <tr><td>20</td><td>Total rents and other income from property</td></tr>
 <tr><td>24</td><td>Rent, rates, insurance and ground rents</td></tr>
 <tr><td>25</td><td>Property repairs and maintenance</td></tr>
