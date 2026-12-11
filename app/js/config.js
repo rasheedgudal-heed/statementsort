@@ -1,7 +1,7 @@
 // The one place to change the API address. (Also update connect-src in the CSP meta tag in index.html.)
 const LOCAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
-export const API_BASE = LOCAL ? 'http://localhost:8787' : 'https://heedifi-api.REPLACE.workers.dev';
+export const API_BASE = LOCAL ? 'http://localhost:8787' : 'https://heedifi-api.heedifi.workers.dev';
 
 // Demo mode (?demo=1) runs a mocked API in the browser. It is only allowed on local hosts unless
 // this is switched on (for a QA preview), because it would otherwise let anyone use the app free.

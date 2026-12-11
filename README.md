@@ -6,9 +6,9 @@ StatementSort landing page (Heedifi Ltd)
 | Placeholder | Where | What to put |
 |---|---|---|
 | `CF_WA_TOKEN_SS` | `data-cf-beacon` attribute near the end of every public page: `index.html`, `privacy.html`, `terms.html`, the guide page, `thanks/index.html` and `thanks/single/index.html` (search the repo for `CF_WA_TOKEN_SS`) | The site token from Cloudflare dashboard > Web Analytics > Add a site (statementsort.heedifi.com) |
-| `https://heedifi-api.REPLACE.workers.dev` (`API_BASE`) | `js/landing.js`, at the top (`var HEEDIFI_API_BASE=...`, used by the checkout buttons and the waitlist form), **and** `connect-src` in the Content-Security-Policy meta tag at the top of every public page (`https://heedifi-api.REPLACE.workers.dev/checkout` **and** `https://heedifi-api.REPLACE.workers.dev/waitlist`) | The deployed heedifi-api Worker origin, no trailing slash. The API must allow `https://statementsort.heedifi.com` in CORS (`ALLOWED_ORIGINS`) |
+| `https://heedifi-api.heedifi.workers.dev` (`API_BASE`) | `js/landing.js`, at the top (`var HEEDIFI_API_BASE=...`, used by the checkout buttons and the waitlist form), **and** `connect-src` in the Content-Security-Policy meta tag at the top of every public page (`https://heedifi-api.heedifi.workers.dev/checkout` **and** `https://heedifi-api.heedifi.workers.dev/waitlist`) | The deployed heedifi-api Worker origin, no trailing slash. The API must allow `https://statementsort.heedifi.com` in CORS (`ALLOWED_ORIGINS`) |
 
-| `https://heedifi-api.REPLACE.workers.dev` in the web app | `app/js/config.js` (`API_BASE`) **and** `connect-src` in the Content-Security-Policy meta tag in `app/index.html` | The same API origin. `app/` is a copy of the app's runtime files: change it in the app's own source folder and copy it again, or edit both places here |
+| `https://heedifi-api.heedifi.workers.dev` in the web app | `app/js/config.js` (`API_BASE`) **and** `connect-src` in the Content-Security-Policy meta tag in `app/index.html` | The same API origin. `app/` is a copy of the app's runtime files: change it in the app's own source folder and copy it again, or edit both places here |
 
 Find every placeholder with: `grep -rn "CF_WA_TOKEN_SS\|heedifi-api.REPLACE" --exclude-dir=.git --exclude-dir=vendor .`
 

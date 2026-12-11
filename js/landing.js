@@ -1,7 +1,7 @@
 // Moved out of inline <script> blocks so the pages can use a strict Content-Security-Policy.
 // updated 2026-12-12 product: waitlist posts to our API (double opt-in) with the Google Form as fallback;
 // checkout buttons can name a plan (data-plan).
-var HEEDIFI_API_BASE='https://heedifi-api.REPLACE.workers.dev'; // PLACEHOLDER API_BASE: set before deploy (see README.md)
+var HEEDIFI_API_BASE='https://heedifi-api.heedifi.workers.dev'; // production API
 
 (function(){try{
 var q=new URLSearchParams(location.search);
