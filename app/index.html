@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Production CSP: no localhost. For local development serve with `node dev-server.mjs`, which adds the local API to connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://heedifi-api.heedifi.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>StatementSort</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="demo-banner" class="demo-banner" hidden>Demo mode: nothing is sent anywhere. Categories come from simple keyword rules in your browser.</div>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="#/upload"><span class="mark" aria-hidden="true">S</span>StatementSort</a>
+<nav aria-label="Main" id="nav" hidden>
+<ul>
+<li><a href="#/upload" data-route="upload">Convert</a></li>
+<li><a href="#/account" data-route="account">Account</a></li>
+</ul>
+</nav>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap"><noscript><p>StatementSort needs JavaScript to read your statement in your browser.</p></noscript><p class="loading">Loading…</p></div>
+</main>
+<footer><div class="wrap wide">
+<p>StatementSort is not tax advice. It is not HMRC-recognised software and is not affiliated with, endorsed by or part of HMRC or any government body. Categories are suggestions: you are responsible for your records and tax return.</p>
+<p>Heedifi Ltd, registered in England and Wales, company no. 17588604. Registered office: 66 Paul Street, London, England, EC2A 4NA.</p>
+<p><a href="/privacy.html">Privacy notice</a> &middot; <a href="/terms.html">Terms</a> &middot; Contact: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Legal and confirmation pages (privacy, terms, thanks). Loads after brand.css. Heedifi brand system v1. */
+.doc{padding:2.6rem 0 3rem}
+.doc h1{font-size:2.2rem;margin:0 0 .4rem}
+.doc .updated{font-size:.9rem;color:var(--muted);margin:0 0 1.6rem}
+.doc h2{font-size:1.35rem;margin:2.2rem 0 .6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.doc h3{margin:1.3rem 0 .35rem}
+.doc ul,.doc ol{padding-left:1.2rem}
+.doc li{margin:.35rem 0}
+.doc table{margin:.6rem 0 1rem}
+.doc .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.2rem;font-size:.95rem}
+.doc .toc ol{margin:.3rem 0 0}
+.doc .lede{font-size:1.12rem}
+.back{display:inline-block;margin-top:1.5rem;font-weight:650}
+.summary,.doc .box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-sm);padding:1rem 1.2rem;margin:0 0 1.2rem}
+.table-wrap{max-width:100%}
+.doc table.stack{table-layout:fixed}
+.doc td,.doc th{overflow-wrap:anywhere}
+@media (max-width:40rem){
+ .doc table.stack,.doc table.stack tbody,.doc table.stack tr,.doc table.stack td{display:block;width:100%}
+ .doc table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .doc table.stack tr{border-bottom:2px solid var(--line-2);padding:.4rem 0}
+ .doc table.stack td{border-bottom:0;padding:.35rem .8rem}
+ .doc table.stack td::before{content:attr(data-label);display:block;font-weight:650;font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+}
+.doc code{overflow-wrap:anywhere}
+
+/* Thanks page */
+.thanks-hero{text-align:center;padding:3.5rem 0 1rem}
+.thanks-hero .tick{width:4rem;height:4rem;margin:0 auto 1.2rem;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.thanks-hero .tick svg{width:2rem;height:2rem}
+.next-steps{list-style:none;counter-reset:n;padding:0!important;margin:1.6rem 0;display:grid;gap:.8rem}
+.next-steps li{counter-increment:n;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem 1rem 3.6rem;margin:0!important}
+.next-steps li::before{content:counter(n);position:absolute;left:1.1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:650;display:grid;place-items:center;font-size:.9rem}
