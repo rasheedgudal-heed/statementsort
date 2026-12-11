@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StatementSort: bank statement PDF to a categorised spreadsheet for Making Tax Digital</title>
@@ -312,6 +312,7 @@
 </div>
 </div></footer>
 <script defer src="js/landing.js"></script>
+<script defer src="js/funnel.js" data-site="ss"></script>
 <!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_SS: replace with this site's token before deploy (see README.md). -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_SS"}'></script>
 </body>
