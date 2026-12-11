@@ -132,8 +132,9 @@ footer p{margin:.4rem 0}
 <p>We do not sell your data, and we do not use it for automated decisions that have legal or similarly significant effects on you.</p>
 
 <h2 id="cookies">3. Cookies and tracking</h2>
-<p>The StatementSort page does not use cookies, analytics or tracking pixels. We don't run Google Analytics or any similar tool.</p>
-<p>The only "tracking" is the traffic source field described above: if the link you followed contains a campaign tag (for example <code>?utm_source=…</code> or <code>?ref=…</code>), the page copies that tag into the waitlist form. It is only sent to us if you submit the form.</p>
+<p>The StatementSort website does not use cookies or tracking pixels. We don't run Google Analytics or any similar tool.</p>
+<p>To count visits, the website's public pages use <strong>Cloudflare Web Analytics</strong>, a cookieless analytics service. It counts visits in aggregate (for example, which pages are viewed, the website that linked to the page, and the type of browser and device), so we can see how many people visit and which pages they use. It sets no cookies, does not store anything on your device and does not identify or follow individual visitors. Your browser sends the count to Cloudflare, which sees your IP address as part of that connection. We use it because we have a <strong>legitimate interest</strong> in understanding how the website is used.</p>
+<p>The other "tracking" is the traffic source field described above: if the link you followed contains a campaign tag (for example <code>?utm_source=…</code> or <code>?ref=…</code>), the page copies that tag into the waitlist form. It is only sent to us if you submit the form, or if you press a pre-order button: the page then sends the product and the campaign tag (<code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code>) to our checkout service to open the payment page.</p>
 <p>The payment page is run by Revolut, not by us. Revolut may use its own cookies on that page, as set out in Revolut's own privacy and cookie notices.</p>
 <!-- CONFIRM HOSTING PROVIDER: name the website host here if it keeps server logs (e.g. IP address, browser type) -->
 <p>Like any website, the company that hosts this page may keep short-term technical logs (such as IP address and browser type) to keep the site secure and working.</p>
@@ -142,6 +143,7 @@ footer p{margin:.4rem 0}
 <p>We use a small number of trusted providers, who act on our instructions (as "processors") or as independent controllers where stated:</p>
 <ul>
 <li><strong>Google (Google Workspace and Google Forms)</strong> stores waitlist sign-ups and hosts our email. When you submit the waitlist form, your browser sends it directly to Google, which will also see your IP address as part of that connection.</li>
+<li><strong>Cloudflare (Cloudflare Web Analytics)</strong> counts visits to the website in aggregate, without cookies, as described in section 3.</li>
 <li><strong>Revolut (Revolut Business payment links)</strong> processes pre-order payments and refunds. Revolut handles your card details; Heedifi Ltd does not see or store your full card number. Revolut is also an independent controller for some data it must keep under financial regulation (for example, fraud prevention and anti-money-laundering checks), as explained in Revolut's privacy notice.</li>
 </ul>
 <p>We may also share data if the law requires it, for example with HMRC for tax purposes, or with professional advisers such as our accountant.</p>
@@ -190,5 +192,7 @@ footer p{margin:.4rem 0}
 <p>Heedifi Ltd, registered in England and Wales, company no. 17588604. Registered office: 66 Paul Street, London, England, EC2A 4NA.</p>
 <p><a href="index.html">StatementSort</a> &middot; <a href="terms.html">Pre-order terms</a> &middot; Contact: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p>
 </div></footer>
+<!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_SS: replace with this site's token before deploy (see README.md). -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_SS"}'></script>
 </body>
 </html>

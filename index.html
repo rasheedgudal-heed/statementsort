@@ -194,5 +194,7 @@ o.append(D,det.join('; '));var b=f.querySelector('button');if(b){b.disabled=true
 fetch(f.action,{method:'POST',mode:'no-cors',body:o}).then(function(){f.innerHTML='<p role="status"><strong>You\'re on the list.</strong> We\'ll email you before launch. You can unsubscribe at any time.</p>';})
 .catch(function(){if(b){b.disabled=false;b.textContent='Try again';}});});})();
 </script>
+<!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_SS: replace with this site's token before deploy (see README.md). -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_SS"}'></script>
 </body>
 </html>
