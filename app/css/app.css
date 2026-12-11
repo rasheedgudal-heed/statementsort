@@ -137,3 +137,7 @@ footer p{margin:.4rem 0}
 .consent label{display:flex;gap:.6rem;align-items:flex-start;font-weight:600;margin:.8rem 0}
 .consent input{width:1.25rem;height:1.25rem;margin-top:.2rem;flex:none;accent-color:var(--accent)}
 .card>h2:first-child,dialog>h2:first-child{margin-top:0}
+/* Unknown layout: the exact lines that would be sent, for the user to check (security review 1, H1) */
+.raw-wrap{max-height:26rem;overflow:auto}
+.raw-lines{margin:0;padding:.6rem .8rem .6rem 3.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw-lines li{padding:.05rem 0}

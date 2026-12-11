@@ -6,13 +6,24 @@ import { penceToDecimal, formatPence } from './money.js';
 const GBP = '"£"#,##0.00;[Red]-"£"#,##0.00';
 const DATE = 'dd/mm/yyyy';
 
-export const DISCLAIMER = [
+// The last disclaimer line depends on how the statement was read (st.rawMode: the fallback for
+// layouts we can't read in the browser, sent only after the user saw the masked lines and agreed).
+export const SENT_KNOWN_LAYOUT = 'Your statement file was read in your web browser and was not uploaded or stored. Only the date, description (with account, card and sort-code numbers masked) and amount of each transaction were sent for categorising. They were processed by Heedifi and its AI provider (Anthropic) and are not stored by Heedifi.';
+export const SENT_RAW = 'Your statement file was read in your web browser and was not uploaded or stored. Because we could not read its layout, the statement text lines you checked and approved were sent for reading, with the header (name and address) removed and account, card and sort-code numbers masked. They were processed by Heedifi and its AI provider (Anthropic) and are not stored by Heedifi.';
+export const SENT_CSV = 'Your CSV file was read in your web browser and was not uploaded or stored. Only the date, description (with account, card and sort-code numbers masked) and amount of each transaction were sent for categorising. They were processed by Heedifi and its AI provider (Anthropic) and are not stored by Heedifi.';
+
+export const DISCLAIMER = [ // the last entry is replaced per statement by disclaimerFor()
   'StatementSort is not tax advice. Categories are suggestions only: check every one before you use this spreadsheet.',
   'You are responsible for your records and your tax return. If you are unsure what is allowable, check HMRC guidance or ask an accountant.',
   'StatementSort is not HMRC-recognised software, does not send anything to HMRC, and is not affiliated with or endorsed by HMRC or any government body.',
   'To send Making Tax Digital quarterly updates you need HMRC-recognised software (bridging software can read spreadsheets).',
-  'Your statement file was read in your web browser and was not uploaded or stored. Only transaction text was sent for categorising and it was not stored.',
+  SENT_KNOWN_LAYOUT,
 ];
+
+export function disclaimerFor(st) {
+  const last = st && st.rawMode ? SENT_RAW : st && st.source === 'csv' ? SENT_CSV : SENT_KNOWN_LAYOUT;
+  return [...DISCLAIMER.slice(0, -1), last];
+}
 
 function n(v, z) { return { t: 'n', v, z }; }
 function s(v) { return { t: 's', v: String(v ?? '') }; }
@@ -106,7 +117,7 @@ export function buildWorkbook(XLSX, st) {
     ['Created', new Date().toLocaleString('en-GB')],
     [],
     ['Important'],
-    ...DISCLAIMER.map((d) => [d]),
+    ...disclaimerFor(st).map((d) => [d]),
     [],
     ['Made with StatementSort by Heedifi Ltd, registered in England and Wales, company no. 17588604. https://statementsort.heedifi.com'],
   ].map((r) => r.map(s));

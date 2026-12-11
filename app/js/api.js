@@ -1,4 +1,5 @@
-// API client: bearer token in localStorage, JSON in and out, 401 -> sign in again.
+// API client: bearer token in sessionStorage (this tab only; security review 1, M1), JSON in and
+// out, 401 -> sign in again.
 import { API_BASE, isDemo, PRODUCT } from './config.js';
 
 const TOKEN_KEY = 'ss.session';
@@ -6,9 +7,17 @@ const EMAIL_KEY = 'ss.email';
 let onUnauthorised = () => {};
 
 export function setUnauthorisedHandler(fn) { onUnauthorised = fn; }
-export function getToken() { return localStorage.getItem(TOKEN_KEY); }
-export function getEmail() { return localStorage.getItem(EMAIL_KEY); }
-export function clearSession() { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(EMAIL_KEY); }
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } },
+  remove(k) { try { sessionStorage.removeItem(k); } catch { /* ignore */ } },
+};
+// Remove anything an older version left in localStorage.
+try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(EMAIL_KEY); } catch { /* ignore */ }
+
+export function getToken() { return store.get(TOKEN_KEY); }
+export function getEmail() { return store.get(EMAIL_KEY); }
+export function clearSession() { store.remove(TOKEN_KEY); store.remove(EMAIL_KEY); }
 
 export class ApiError extends Error {
   constructor(status, code, message) { super(message || code || 'Request failed'); this.status = status; this.code = code; }
@@ -57,8 +66,8 @@ export const api = {
   async verify(token) {
     const data = await request('POST', '/auth/verify', { token }, { auth: false });
     if (!data || !data.session) throw new ApiError(400, 'invalid_token');
-    localStorage.setItem(TOKEN_KEY, data.session);
-    if (data.email) localStorage.setItem(EMAIL_KEY, data.email);
+    store.set(TOKEN_KEY, data.session);
+    if (data.email) store.set(EMAIL_KEY, data.email);
     return data;
   },
   async logout() { try { await request('POST', '/auth/logout', {}); } finally { clearSession(); } },
@@ -68,5 +77,5 @@ export const api = {
   categorise: (payload, opts) => request('POST', '/ss/categorise', payload, opts),
   usage: () => request('GET', '/ss/usage'),
   // records that the customer asked to start now (14-day cancellation rules), see POST /me/start
-  start: () => request('POST', '/me/start', { product: PRODUCT, confirm: true }),
+  start: (consentVersion) => request('POST', '/me/start', { product: PRODUCT, confirm: true, ...(consentVersion ? { consent_version: consentVersion } : {}) }),
 };

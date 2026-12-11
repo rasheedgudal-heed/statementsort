@@ -336,6 +336,7 @@ function guessBank(preLines) {
 }
 
 /** Raw text lines for the API fallback (columns separated by " | "). */
+/** Every line as text, cells joined with " | ". NOT for sending: use prepareRawLines() in redact.js. */
 export function linesAsText(lines) {
   return lines.map((l) => l.cells.map((c) => c.text).join(' | '));
 }

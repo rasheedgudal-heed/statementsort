@@ -61,7 +61,8 @@ const store = {
   set started(v) { sessionStorage.setItem('ss.demo.started', v); },
 };
 const ENT = () => ({ id: 'demo-ent', product: 'ss', status: 'active', starts: '2027-01-22', ends: '2027-04-21', active: true, launched: true,
-  order_id: 'demo-order', amount: 1900, currency: 'GBP', access_confirmed_at: store.started || null });
+  order_id: 'demo-order', amount: 1900, currency: 'GBP', access_confirmed_at: store.started || null,
+  start_consent: { version: 'ccr-service-2026-12-11', text: 'I want to start using StatementSort now. I understand that if I cancel within 14 days I may be charged for what I have used, and that I lose my right to cancel once the service has been fully provided.' } });
 
 function toPence(s) {
   const m = String(s).trim().match(/^([+-])?(\d+)\.(\d{2})$/);
@@ -96,6 +97,9 @@ export async function mockFetch(method, path, body) {
     if (!Array.isArray(lines) || !lines.length) return err(400, 'invalid_lines', 'lines must be a non-empty array of text lines.');
     if (lines.length > 3000) return err(413, 'too_many_lines', 'A statement can have at most 3000 lines of text.');
     if (!['self-employment', 'property', 'both'].includes(at)) return err(400, 'invalid_account_type', 'Bad account_type.');
+    // Demo/QA only: keep what the app would have sent, so the e2e test can check the masking.
+    try { sessionStorage.setItem('ss.demo.lastSent', JSON.stringify({ lines, format: body.format || 'transactions' })); } catch { /* ignore */ }
+    if (!store.started) return err(403, 'start_consent_required', 'Before you start using StatementSort, please confirm that you want to start now.');
     if (store.used >= STATEMENTS_PER_QUARTER) return err(403, 'quota_exceeded', `You've used all ${STATEMENTS_PER_QUARTER} statements for this quarter.`);
     await delay(200 + lines.length * 3);
     let opening = null, closing = null, net = 0;

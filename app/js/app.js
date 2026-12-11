@@ -3,7 +3,8 @@ import { h, clear, id, downloadBlob } from './dom.js';
 import { api, getToken, getEmail, setUnauthorisedHandler, ApiError } from './api.js';
 import { isDemo, STATEMENTS_PER_QUARTER, PRIVACY_URL, TERMS_URL, SUPPORT_EMAIL } from './config.js';
 import { CATEGORIES, GROUPS, BY_ID, categoriesFor, labelFor, LOW_CONFIDENCE } from './categories.js';
-import { buildLines, parseStatement, linesAsText } from './statement-parser.js';
+import { buildLines, parseStatement } from './statement-parser.js';
+import { prepareRawLines } from './redact.js';
 import { extractPdfItems, looksScanned, MAX_BYTES, MAX_PAGES, PdfError } from './pdf-extract.js';
 import { parseCSV, findHeaderRow, guessMapping, guessDateOrder, csvToStatement } from './csv.js';
 import { checkBalance } from './balance.js';
@@ -11,6 +12,10 @@ import { categoriseAll } from './categorise.js';
 import { formatPence, parsePence } from './money.js';
 import { formatDateUK, parseDate } from './dates.js';
 import { categoryTotals, buildCsv, downloadName, workbookBytes, DISCLAIMER } from './export.js';
+
+// Consumer Contracts Regulations wording (see heedifi-api src/consent.js for why the services
+// formulation is used). The API sends the current text with GET /me; this copy is the fallback.
+const START_TEXT = 'I want to start using StatementSort now. I understand that if I cancel within 14 days I may be charged for what I have used, and that I lose my right to cancel once the service has been fully provided.';
 
 const main = document.getElementById('main');
 const state = { statement: null, flash: null, firstRender: true };
@@ -198,10 +203,12 @@ function uploadView() {
   // Starting the service: record the customer's request to start now (14-day cancellation rules).
   const startId = id('start');
   const startBox = h('input', { type: 'checkbox', id: startId });
+  const startLabel = h('span', null, ' ' + START_TEXT);
   const startField = h('div', { class: 'field consent', hidden: true },
-    h('label', { for: startId }, startBox,
-      ' I want to start using StatementSort now. I understand that once I start, I lose my right to cancel within 14 days for a full refund.'));
+    h('label', { for: startId }, startBox, startLabel),
+    h('p', { class: 'hint' }, 'We will email you a copy of this confirmation. If you would rather keep your full right to cancel, wait until 14 days after your order before you start.'));
   let needsStart = false;
+  let consentVersion;
   const entNotice = h('div');
   const meReady = api.me().then((me) => {
     const ent = me && Array.isArray(me.entitlements) ? me.entitlements.find((e) => e.product === 'ss' && e.status === 'active') : null;
@@ -211,12 +218,13 @@ function uploadView() {
       clear(entNotice).appendChild(msg('info', "StatementSort hasn't opened yet", "Your subscription starts when StatementSort opens. We'll email you when it does."));
     } else if (!ent.access_confirmed_at) {
       needsStart = true; startField.hidden = false;
+      if (ent.start_consent && ent.start_consent.text) { startLabel.textContent = ' ' + ent.start_consent.text; consentVersion = ent.start_consent.version; }
     }
   }).catch(() => { /* the server checks again when categorising */ }).finally(() => { form.dataset.ready = '1'; });
   async function confirmStart() {
     if (!needsStart) return;
     if (!startBox.checked) throw new Error('start not confirmed');
-    await api.start();
+    await api.start(consentVersion);
     needsStart = false; startField.hidden = true;
   }
 
@@ -262,6 +270,10 @@ function uploadView() {
       `Your subscription includes ${STATEMENTS_PER_QUARTER} statements a quarter. Your allowance resets at the start of your next quarter.`);
     if (err.code === 'attempt_limit') return fail('Too many statements tried this quarter', `Please email ${SUPPORT_EMAIL} and we will help.`);
     if (err.code === 'not_launched') return fail("StatementSort hasn't opened yet", "We'll email you as soon as it opens.", notCharged);
+    if (err.code === 'start_consent_required' || err.code === 'consent_version_outdated') {
+      needsStart = true; startField.hidden = false; startBox.checked = false;
+      return fail('Confirm you want to start now', 'Tick the box above the Read statement button to start using StatementSort.', notCharged);
+    }
     if (err.code === 'rate_limited' || err.status === 429) return fail('Too many requests', 'Please wait a few minutes and try again.', notCharged);
     if (err.status === 413) return fail('This statement is too large to categorise', `Try a shorter date range (up to ${MAX_PAGES} pages).`, notCharged);
     if (err.status === 402 || err.status === 403) return fail('No active subscription',
@@ -308,22 +320,46 @@ function uploadView() {
       bankHint: parsed.bankHint, warnings: parsed.warnings.slice(), emptyPages: ex.emptyPages,
     };
     if (!st.transactions.length) {
-      // our layout reader found no table: ask the server to read the raw lines instead
-      setStatus('This layout is new to us. Sending the statement text for reading…', 50);
-      await confirmStart();
-      const res = await api.categorise({
-        lines: linesAsText(lines).slice(0, 3000).map((l) => l.slice(0, 500)), format: 'raw',
-        bank_hint: parsed.bankHint, account_type: accountType, page_count: ex.pageCount,
-      });
-      if (res && res.usage) st.usage = res.usage;
-      st.transactions = fromApiTransactions(res && res.transactions, accountType);
-      if (res && res.opening_balance !== undefined && res.opening_balance !== null) st.opening = parsePence(String(res.opening_balance));
-      if (res && res.closing_balance !== undefined && res.closing_balance !== null) st.closing = parsePence(String(res.closing_balance));
-      st.rawMode = true;
-      if (!st.transactions.length) {
+      // Our layout reader found no table. Nothing is sent unless the user sees exactly what would
+      // be sent (header removed, identifiers masked) and chooses to send it.
+      const prepared = prepareRawLines(lines);
+      prepared.lines = prepared.lines.slice(0, 3000).map((l) => l.slice(0, 500));
+      if (!prepared.lines.length) {
         return fail("We couldn't find any transactions in this PDF",
           'We could read the text but could not find a table of transactions in it. Try a CSV download from your bank instead.', notCharged);
       }
+      clear(status); busy(false);
+      const view = rawPreviewView(prepared, { fileName: file.name, bankHint: parsed.bankHint, pages: ex.pageCount, accountType }, async () => {
+        clear(main).appendChild(uploadShell);
+        busy(true);
+        try {
+          await confirmStart();
+          setStatus('Reading the lines you approved…', 'busy');
+          const res = await api.categorise({
+            lines: prepared.lines, format: 'raw',
+            bank_hint: parsed.bankHint, account_type: accountType, page_count: ex.pageCount,
+          });
+          if (res && res.usage) st.usage = res.usage;
+          st.transactions = fromApiTransactions(res && res.transactions, accountType);
+          if (res && res.opening_balance !== undefined && res.opening_balance !== null) st.opening = parsePence(String(res.opening_balance));
+          if (res && res.closing_balance !== undefined && res.closing_balance !== null) st.closing = parsePence(String(res.closing_balance));
+          st.rawMode = true;
+          if (!st.transactions.length) {
+            return fail("We couldn't find any transactions in this PDF",
+              'We could read the text but could not find a table of transactions in it. Try a CSV download from your bank instead.', notCharged);
+          }
+          await finish(st);
+        } catch (err) {
+          if (err instanceof ApiError) apiFail(err);
+          else { console.error(err); fail('Something went wrong', 'Please try again.', notCharged); }
+        }
+      }, () => {
+        clear(main).appendChild(uploadShell); busy(false); clear(status);
+        clear(alertBox).appendChild(msg('info', 'Nothing was sent', 'Download a CSV of the same period from your online banking and choose it here instead.'));
+      });
+      clear(main).appendChild(view);
+      view.querySelector('h1').focus();
+      return;
     }
     await finish(st);
   }
@@ -372,7 +408,7 @@ function uploadView() {
     flashMessage(), entNotice,
     h('div', { class: 'notice' },
       h('strong', null, 'Your file stays on your device.'),
-      h('p', null, 'Only the transaction text is sent for categorising and is not stored.'),
+      h('p', null, 'We read it in your browser and send only the date, description and amount of each transaction for categorising, with account, card and sort-code numbers masked. We don\'t store them. If we can\'t read the layout, we show you exactly what would be sent and only send it if you agree.'),
       h('p', { class: 'fine' }, "If we can't read a statement reliably, the balance check flags it and it doesn't count towards your " + STATEMENTS_PER_QUARTER + ' statements.')),
     form, alertBox, status,
     h('p', { class: 'fine' }, 'Categories are suggestions, not tax advice. You can change any of them before you download.'));
@@ -407,6 +443,27 @@ function fromApiTransactions(list, accountType) {
 function markGaps(st) {
   for (const t of st.transactions) t.flagged = false;
   for (const g of st.check.gaps) for (let k = g.from; k <= g.to; k++) if (st.transactions[k]) st.transactions[k].flagged = true;
+}
+
+// ------------------------------------------------------------------ unknown layout: check before sending
+
+function rawPreviewView(prepared, meta, onSend, onCancel) {
+  const sendBtn = h('button', { class: 'btn btn-primary', type: 'button' }, 'Send these lines for categorising');
+  sendBtn.addEventListener('click', () => { sendBtn.disabled = true; onSend(); });
+  const list = h('ol', { class: 'raw-lines' }, prepared.lines.map((l) => h('li', null, l)));
+  return page(
+    h('h1', null, 'Check what will be sent'),
+    h('p', { class: 'lede' }, `We couldn't read the layout of ${meta.fileName} in your browser. To read it, we would send the lines below to our AI provider (Anthropic) for this one request. Nothing has been sent yet.`),
+    h('div', { class: 'notice' },
+      h('strong', null, 'What we removed and masked'),
+      h('p', null, `We removed ${prepared.removed} ${prepared.removed === 1 ? 'line' : 'lines'}: the header with your name, address and account details, and page footers. In the ${prepared.kept} remaining ${prepared.kept === 1 ? 'line' : 'lines'} we masked sort codes, account and card numbers, IBANs, other long numbers and postcodes (shown as •). Descriptions can still include payee names, as printed by your bank.`),
+      h('p', { class: 'fine' }, `Also sent: the number of pages (${meta.pages}), the account type you chose${meta.bankHint ? ` and the bank name we found (${meta.bankHint})` : ''}. We don't store any of it.`)),
+    h('h2', null, `The ${prepared.kept} ${prepared.kept === 1 ? 'line' : 'lines'} that would be sent`),
+    h('div', { class: 'table-wrap raw-wrap', tabindex: 0, role: 'region', 'aria-label': 'Lines that would be sent' }, list),
+    h('div', { class: 'actions' },
+      sendBtn,
+      h('button', { class: 'btn btn-secondary', type: 'button', on: { click: onCancel } }, "Don't send: I'll use a CSV")),
+    h('p', { class: 'fine' }, "If anything above shouldn't be sent, choose Don't send. A CSV download from your bank is read entirely in your browser."));
 }
 
 // ------------------------------------------------------------------ CSV column mapping
@@ -517,7 +574,7 @@ function csvMappingView(rows, fileName, accountType, onDone, onCancel) {
   return page(
     h('h1', null, 'Check the columns'),
     h('p', { class: 'lede' }, `We matched the columns in ${fileName}. Check them, then continue.`),
-    h('div', { class: 'notice' }, h('strong', null, 'Your file stays on your device.'), h('p', null, 'Only the transaction text is sent for categorising and is not stored.')),
+    h('div', { class: 'notice' }, h('strong', null, 'Your file stays on your device.'), h('p', null, 'Only the date, description and amount of each transaction are sent for categorising, with account, card and sort-code numbers masked. We don\'t store them.')),
     form);
 }
 
@@ -847,6 +904,7 @@ function accountView() {
   const dialog = h('dialog', { 'aria-labelledby': 'del-title' },
     h('h2', { id: 'del-title' }, 'Delete your account?'),
     h('p', null, 'Your account, sign-in details and usage history will be deleted straight away. If you still have time left on your subscription, it ends now. To ask about a refund, email ', h('a', { href: 'mailto:' + SUPPORT_EMAIL }, SUPPORT_EMAIL), ' before deleting.'),
+    h('p', { class: 'fine' }, 'We keep payment records (including your email address) for 6 years from the order date, because the law requires it.'),
     h('div', { class: 'consent' }, h('label', { for: confirmId }, confirmBox, ' I understand this cannot be undone')),
     delErr,
     h('div', { class: 'actions' }, delBtn, h('button', { class: 'btn btn-secondary', type: 'button', on: { click: () => dialog.close() } }, 'Cancel')));

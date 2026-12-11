@@ -3,14 +3,19 @@
 // One line per transaction: "YYYY-MM-DD | description | +12.34" (money in) or "-12.34" (money out).
 // When we know them, an "Opening balance" line goes first and a "Closing balance" line last, so the
 // server's own balance check (which decides whether the statement counts towards the allowance) can run.
-// Nothing else from the statement is sent: no names, addresses, account numbers or running balances.
+// Nothing else from the statement is sent: not the header block with the account holder's name and
+// address, and no running balances. Descriptions are sent as printed except that sort codes, account
+// and card numbers, IBANs, other runs of 6+ digits and postcodes are masked first (js/redact.js).
+// Descriptions can still contain payee or payer names (for example "J SMITH RENT"); the privacy
+// notice says so.
 import { penceToDecimal, parsePence } from './money.js';
 import { normaliseCategory } from './categories.js';
+import { maskIdentifiers } from './redact.js';
 
 export const MAX_LINES = 3000; // backend limit per request (heedifi-api src/ss.js MAX_LINES)
 
 export function txToLine(t) {
-  const desc = String(t.description || '').replace(/\|/g, '/').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const desc = maskIdentifiers(String(t.description || '').replace(/\|/g, '/').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 300);
   const amount = t.inPence ? '+' + penceToDecimal(t.inPence) : '-' + penceToDecimal(t.outPence);
   return `${t.date || ''} | ${desc} | ${amount}`;
 }
