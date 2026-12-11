@@ -3,123 +3,313 @@
 <head>
 <meta charset="utf-8">
 <!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StatementSort: bank statement PDF to a categorised spreadsheet for Making Tax Digital</title>
-<meta name="description" content="Upload a bank statement PDF and get back a spreadsheet with each transaction sorted into self-employment or property expense categories, ready to review and use with your MTD bridging software.">
-<meta name="theme-color" content="#0f766e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/landing.css">
+<meta name="description" content="Upload a bank statement PDF and get back a spreadsheet with each transaction sorted into self-employment or property expense categories, with a balance check, ready to review and use with your MTD bridging software.">
+<link rel="canonical" href="https://statementsort.heedifi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StatementSort">
+<meta property="og:title" content="StatementSort: bank statement PDF to a sorted spreadsheet for Making Tax Digital">
+<meta property="og:description" content="Every transaction listed and given a suggested SA103 or SA105 category, with a balance check. Excel and CSV. An independent tool by Heedifi Ltd.">
+<meta property="og:url" content="https://statementsort.heedifi.com/">
+<meta property="og:image" content="https://statementsort.heedifi.com/img/og.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
 </head>
-<body>
+<body class="has-mobile-cta">
+<a class="skip" href="#top">Skip to content</a>
+
 <header class="top"><div class="wrap wide">
-<a class="brand" href="#top"><span class="mark" aria-hidden="true">S</span>StatementSort</a>
-<span class="tag">Pre-launch</span>
+<a class="brand" href="/" aria-label="StatementSort home"><img src="/img/mark.svg" alt="" width="32" height="32">StatementSort</a>
+<nav class="nav" aria-label="Main"><a href="#how">How it works</a><a href="#data">Your data</a><a href="#pricing">Pricing</a><a href="/mtd-deadlines/">MTD deadlines</a></nav>
+<div class="head-cta"><a class="btn btn-primary btn-sm" href="#pricing">See prices</a></div>
 </div></header>
+
 <main id="top">
-<div class="wrap">
-<div class="hero">
-<p class="eyebrow">For sole traders and landlords who keep records in spreadsheets</p>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap wide hero-grid">
+<div class="hero-copy">
+<p class="pill"><span class="dot" aria-hidden="true"></span>For sole traders, landlords and their accountants</p>
 <h1>Turn your bank statement PDF into a sorted spreadsheet for Making Tax Digital</h1>
-<p class="lede">Upload a statement. Get back a spreadsheet with every transaction listed and given a suggested self-employment or property expense category, ready for you to check and use with your bridging software or send to your accountant.</p>
-<ul class="ticks"><li>No new accounting app and no bank feed needed</li><li>Every transaction gets a suggested category you can change</li><li>Balance check: we compare the opening balance plus transactions with the closing balance and warn you if they don't match</li><li>Excel and CSV output</li></ul>
+<p class="lede">Upload a statement. Get back a spreadsheet with every transaction listed and given a suggested self-employment or property expense category, checked against your balances, ready for your bridging software or your accountant.</p>
 <div class="ctas">
-<a class="btn btn-primary paylink" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order: founding price £19 a quarter</a>
-<a class="btn btn-secondary" href="#waitlist">Join the free waitlist</a>
+<a class="btn btn-primary btn-lg paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19 a quarter <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn btn-secondary btn-lg" href="#instant">Sort one statement for £9</a>
 </div>
-<p class="fine">Pre-order today, or join the free waitlist below. Full refund if we don't launch.</p>
-<!-- updated 2026-12-12 product -->
-<p class="instant-link"><a href="#instant">Need one statement sorted now? £9, instant</a>. One statement, processed today, no subscription.</p>
-<div class="notice"><strong>Not tax advice. Not affiliated with HMRC.</strong>
-StatementSort is not affiliated with or endorsed by HMRC or any government body. It is not HMRC-recognised software and does not send anything to HMRC. Categories are suggestions only: you are responsible for your records and tax return. To send MTD quarterly updates you need <a href="https://makingtaxdigital.campaign.gov.uk/making-tax-digital-software" rel="noopener">HMRC-recognised software</a> (bridging software can work with spreadsheets).</div>
+<p class="promise"><strong>Founding price £19 a quarter for your first year.</strong> Launching by 22 January 2027, or you get a full refund automatically. Change your mind before launch and we refund you in full.</p>
+<ul class="trust-row" aria-label="Why you can trust StatementSort">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 3.5v3h6v-3M8.5 12h7M8.5 15.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Statement files stay on your device</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Secure checkout by Revolut</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6 20.5V9.5M18 20.5V9.5M10 20.5v-6h4v6M3.5 9.5 12 4l8.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UK company <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">no. 17588604</a></span></li>
+</ul>
+</div>
+
+<div class="hero-visual">
+<figure class="preview" aria-label="Example of a StatementSort result with sample transactions">
+<div class="chrome" aria-hidden="true"><span></span><span></span><span></span><b>statementsort.heedifi.com/app</b></div>
+<div class="pv-body" aria-hidden="true">
+<div class="pv-check"><p class="pv-k">&#10003; Balance check passed</p><p>Opening £412.55 + in £5,748.38 &minus; out £5,978.87 = <b>£182.06</b>, matching the closing balance.</p></div>
+<table class="pv-table">
+<thead><tr><th>Date</th><th>Description</th><th class="r">Amount</th><th>Suggested category</th></tr></thead>
+<tbody>
+<tr><td>02/11</td><td>MONTHLY ACCOUNT FEE</td><td class="r">&minus;8.50</td><td><span class="cat c1">Financial charges</span></td></tr>
+<tr><td>04/11</td><td>SCREWFIX 4471</td><td class="r">&minus;64.20</td><td><span class="cat c2">Repairs</span></td></tr>
+<tr><td>07/11</td><td>TFL TRAVEL CH</td><td class="r">&minus;12.80</td><td><span class="cat c3">Travel</span></td></tr>
+<tr><td>09/11</td><td>J SMITH INV 0142</td><td class="r in">+950.00</td><td><span class="cat c4">Turnover</span></td></tr>
+<tr><td>12/11</td><td>VODAFONE LTD</td><td class="r">&minus;28.00</td><td><span class="cat c5">Phone and internet</span></td></tr>
+<tr class="chk"><td>15/11</td><td>AMAZON MKTPLACE</td><td class="r">&minus;41.99</td><td><span class="cat c0">Check</span></td></tr>
+</tbody></table>
+<div class="pv-actions"><span class="pv-btn">Download Excel</span><span class="pv-btn ghost">CSV</span><span class="pv-note">64 transactions</span></div>
+</div>
+<figcaption>Sample data. Every category is a suggestion you can change before you download.</figcaption>
+</figure>
+<div class="badge-founding" aria-hidden="true"><b>£9</b><span>one statement,<br>no subscription</span></div>
 </div>
 </div>
 
-<section aria-labelledby="problem"><div class="wrap">
+<div class="wrap wide">
+<div class="independent" role="note">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<p><strong>Not tax advice. Not HMRC software. Categories are suggestions you can change.</strong> StatementSort is made by Heedifi Ltd and is not affiliated with or endorsed by HMRC or any government body. It does not send anything to HMRC. To send MTD quarterly updates you need <a href="https://makingtaxdigital.campaign.gov.uk/making-tax-digital-software" rel="noopener">HMRC-recognised software</a>; bridging software can work with spreadsheets.</p>
+</div>
+</div>
+</div>
+
+<!-- WHY NOW -->
+<section aria-labelledby="problem" class="alt"><div class="wrap wide">
+<div class="split">
+<div class="section-head">
+<p class="kicker">Why now</p>
 <h2 id="problem">Making Tax Digital means digital records, every quarter</h2>
-<p>Sole traders and landlords with qualifying income over £50,000 joined Making Tax Digital for Income Tax from 6 April 2026. Those with qualifying income over £30,000 join from <strong>6 April 2027</strong>. Quarterly updates are due on 7 August, 7 November, 7 February and 7 May. Our free guide sets out the <a href="/mtd-deadlines/">MTD for Income Tax quarterly deadlines</a> in full.</p>
-<p class="src">Source: <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" rel="noopener">HMRC press release</a></p>
+<p>Sole traders and landlords with qualifying income over £50,000 joined Making Tax Digital for Income Tax from 6 April 2026. Those with qualifying income over £30,000 join from <strong>6 April 2027</strong>.</p>
 <p>HMRC allows spreadsheets with bridging software. But that still means getting every transaction off your bank statements and into the right category, every quarter. If your bank gives you PDFs, that's a lot of copying and typing.</p>
-<div class="facts">
-<div class="fact"><b>Over 860,000</b>sole traders and landlords with income over £50,000 had to join MTD from April 2026</div>
-<div class="fact"><b>1,077,000</b>people in the group joining from 6 April 2027 (income over £30,000)</div>
+<p><a href="/mtd-deadlines/">See every MTD quarterly deadline &rarr;</a></p>
+</div>
+<div>
+<ol class="timeline" aria-label="MTD for Income Tax quarterly update deadlines">
+<li class="first"><span class="tl-m">Quarter 1</span><span class="tl-r">6 April to 5 July</span><span class="tl-d">due 7 Aug</span></li>
+<li><span class="tl-m">Quarter 2</span><span class="tl-r">6 July to 5 October</span><span class="tl-d">due 7 Nov</span></li>
+<li><span class="tl-m">Quarter 3</span><span class="tl-r">6 October to 5 January</span><span class="tl-d">due 7 Feb</span></li>
+<li><span class="tl-m">Quarter 4</span><span class="tl-r">6 January to 5 April</span><span class="tl-d">due 7 May</span></li>
+</ol>
+<p class="src">Standard quarterly periods and update deadlines. Source: <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" rel="noopener">HMRC</a>. Our <a href="/mtd-deadlines/">free guide</a> has the details.</p>
+</div>
+</div>
+<div class="facts two">
+<div class="fact"><b>860,000+</b><span>sole traders and landlords with income over £50,000 had to join MTD from April 2026</span></div>
+<div class="fact"><b>1,077,000</b><span>people in the group joining from 6 April 2027 (income over £30,000)</span></div>
 </div>
 <p class="src">Sources: <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" rel="noopener">HMRC press release</a>; <a href="https://www.gov.uk/government/statistics/making-tax-digital-for-income-tax-business-population-statistics/making-tax-digital-for-income-tax-business-population-statistics-commentary" rel="noopener">HMRC MTD population statistics</a>.</p>
 </div></section>
 
-<section aria-labelledby="how"><div class="wrap wide">
-<h2 id="how">How it works</h2>
-<ol class="steps"><li><h3>Upload your statement</h3><p>Upload a PDF or CSV statement from your UK bank account.</p></li><li><h3>We read and sort it</h3><p>Each transaction is pulled out and given a suggested category from HMRC's self-employment or property expense headings. We check the balances add up and flag anything that doesn't.</p></li><li><h3>Check and download</h3><p>Download an Excel or CSV file. Review and change any category, then use it with your bridging software or send it to your accountant.</p></li></ol>
-<!-- updated 2026-12-11 product -->
-<p class="fine">Your statement file is read in your browser and never leaves your device. To suggest categories, only the transaction lines (date, description and amount), with account, card and sort-code numbers masked, are sent to our AI provider (Anthropic), which does not use them for training. We don't store them. See our <a href="privacy.html">privacy notice</a>.</p>
+<!-- HOW IT WORKS -->
+<section aria-labelledby="how" id="how-it-works"><div class="wrap wide">
+<div class="section-head center">
+<p class="kicker">How it works</p>
+<h2 id="how">From PDF to spreadsheet in three steps</h2>
+</div>
+<ol class="steps">
+<li><h3>Upload your statement</h3><p>Choose a PDF or CSV statement from your UK bank account. It's read in your browser.</p></li>
+<li><h3>We read and sort it</h3><p>Each transaction is pulled out and given a suggested category from HMRC's self-employment (SA103) or property (SA105) expense headings.</p></li>
+<li><h3>Check and download</h3><p>Change any category you like, then download Excel or CSV for your bridging software or your accountant.</p></li>
+</ol>
+<ul class="features">
+<li><h3>Balance check on every statement</h3><p>We add the opening balance and every transaction and compare it with the closing balance, and warn you if it doesn't match.</p></li>
+<li><h3>HMRC expense headings</h3><p>Suggested categories use the SA103 and SA105 headings, so they line up with your return.</p></li>
+<li><h3>Flags what needs a look</h3><p>Transactions we're less sure about are marked "Check", so you know where to look first.</p></li>
+<li><h3>Excel and CSV</h3><p>Works with bridging software that reads spreadsheets, or send it straight to your accountant.</p></li>
+<li><h3>No bank feed, no new app</h3><p>Keep your spreadsheet. No bank logins, no accounting package to learn.</p></li>
+<li><h3>Built for practices too</h3><p>One account for up to 10 clients, with a client reference on every statement.</p></li>
+</ul>
 </div></section>
 
-<section aria-labelledby="pricing"><div class="wrap wide">
-<h2 id="pricing">Pricing</h2>
+<!-- DATA -->
+<section aria-labelledby="data" class="tint"><div class="wrap wide">
+<div class="split">
+<div class="section-head">
+<p class="kicker">Your data</p>
+<h2 id="data">Bank statements are sensitive. We designed for that first.</h2>
+<p>Your statement file is read in your browser and never leaves your device. To suggest categories, only the transaction lines are sent, with account, card and sort-code numbers masked.</p>
+<p><a href="/privacy.html">Read the privacy notice &rarr;</a></p>
+</div>
+<ul class="data-list">
+<li><b>Statement files stay on your device.</b> StatementSort reads the PDF or CSV in your browser.</li>
+<li><b>Numbers masked before anything is sent.</b> Only date, description and amount go for categorising, with account, card and sort-code numbers hidden.</li>
+<li><b>Not used for AI training.</b> Our AI provider, Anthropic, does not use API data for training. We don't store the transaction text.</li>
+<li><b>You're asked first if we can't read a layout.</b> If StatementSort can't read your bank's layout, it shows you exactly what would be sent before anything is.</li>
+</ul>
+</div>
+</div></section>
+
+<!-- PRICING -->
+<section aria-labelledby="pricing" id="pricing-section" class="alt"><div class="wrap wide">
+<div class="section-head center">
+<p class="kicker">Pricing</p>
+<h2 id="pricing">Founding prices for early members</h2>
+<p>Pay for your first quarter or your first year. Practices get one account for up to 10 clients.</p>
+</div>
 <div class="prices">
-<div class="price feat"><div class="label">Founding member pre-order</div>
-<div class="amt">£19 <small>a quarter for your first year</small></div>
-<ul><li>Everything in the standard plan</li><li>Pay for your first quarter today</li><li>Then £29 a quarter, with a reminder before the price changes</li></ul>
-<a class="btn btn-primary paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19</a></div>
-<!-- updated 2026-12-12 product -->
-<div class="price"><div class="label">Founding annual pre-order</div>
-<div class="amt">£69 <small>for four quarters</small></div>
-<ul><li>Your first four quarters paid up front</li><li>Saves £7 against four quarters at £19</li><li>15 statements a quarter</li><li>Nothing renews automatically</li></ul>
-<a class="btn btn-primary paylink" data-plan="ss_founding_annual" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20annual%20pre-order%20(%C2%A369)">Pre-order for £69</a></div>
-<div class="price"><div class="label">Founding practice pre-order</div>
-<div class="amt">£99 <small>for your first quarter</small></div>
-<ul><li>For accountants and bookkeepers</li><li>One account, up to 10 clients</li><li>15 statements per client in the quarter</li><li>Label each statement with a client reference</li><li>Renewal is optional, at £99 a quarter</li></ul>
-<a class="btn btn-primary paylink" data-plan="ss_practice" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20practice%20pre-order%20(%C2%A399)">Pre-order for £99</a></div>
-<div class="price"><div class="label">Standard (after launch)</div>
-<div class="amt">£29 <small>a quarter</small></div>
-<ul><li>Or £9 a month</li><li>Statement to categorised spreadsheet</li><li>Balance check on every statement</li><li>Excel and CSV download</li><li>Cancel any time</li></ul>
-<a class="btn btn-secondary" href="#waitlist">Join the waitlist</a></div>
+<div class="price feat">
+<p class="ribbon">Founding offer</p>
+<p class="label">Founding pre-order</p>
+<p class="who">Sole traders and landlords</p>
+<p class="amt">£19 <small>a quarter, first year</small></p>
+<p class="was">Standard price £29 a quarter</p>
+<a class="btn btn-primary btn-block paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19</a>
+<ul class="ticks"><li>Pay for your first quarter today</li><li>15 statements a quarter</li><li>Balance check, Excel and CSV</li><li>Reminder before the price changes</li></ul>
 </div>
 <!-- updated 2026-12-12 product -->
-<p class="fine">Heedifi Ltd is not VAT registered; no VAT is charged.</p>
-<div class="terms"><strong>How the founding member pre-order works</strong>
-<ul><li>You pay today on Revolut's secure checkout page: £19 for your first quarter, £69 for your first four quarters, or £99 for a practice's first quarter.</li><li>We expect to launch by 22 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>After launch, cancel within 14 days of paying and we will refund you in full, even if you have started using StatementSort.</li><li>Your founding price of £19 a quarter applies for your first four quarters (the £69 annual pre-order covers all four). We will email you before the price changes, and you can cancel at any time.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
+<div class="price">
+<p class="label">Founding annual pre-order</p>
+<p class="who">Sole traders and landlords</p>
+<p class="amt">£69 <small>for four quarters</small></p>
+<p class="was">Saves £7 against four quarters at £19</p>
+<a class="btn btn-secondary btn-block paylink" data-plan="ss_founding_annual" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20annual%20pre-order%20(%C2%A369)">Pre-order for £69</a>
+<ul class="ticks"><li>Your first four quarters paid up front</li><li>15 statements a quarter</li><li>Nothing renews automatically</li></ul>
+</div>
+<div class="price">
+<p class="label">Founding practice pre-order</p>
+<p class="who">Accountants and bookkeepers</p>
+<p class="amt">£99 <small>for your first quarter</small></p>
+<p class="was">Renewal optional, at £99 a quarter</p>
+<a class="btn btn-secondary btn-block paylink" data-plan="ss_practice" href="mailto:info@heedifi.com?subject=StatementSort%20founding%20practice%20pre-order%20(%C2%A399)">Pre-order for £99</a>
+<ul class="ticks"><li>One account, up to 10 clients</li><li>15 statements per client in the quarter</li><li>Client reference on each statement</li></ul>
+</div>
+</div>
+<p class="fine center">Standard price after launch: £29 a quarter or £9 a month, cancel any time. Heedifi Ltd is not VAT registered; no VAT is charged.</p>
+
 <!-- updated 2026-12-12 product -->
 <div class="instant" id="instant">
-<h3>Need one statement sorted now? £9, instant</h3>
+<div>
+<p class="kicker">No subscription</p>
+<h3>Need one statement sorted now? £9</h3>
 <p>Not a pre-order and not a subscription: pay £9 once and use StatementSort straight away, even before launch. We email you a sign-in link as soon as your payment is confirmed. Upload one statement (up to 15 pages) and download the categorised spreadsheet.</p>
-<ul><li>If we can't read your statement reliably, your credit isn't used</li><li>You ask us to process it now, so once it's processed you can't cancel (see <a href="terms.html#single">terms, section 14</a>)</li><li>Need more? Buy another from inside the app</li></ul>
-<a class="btn btn-secondary paylink" data-plan="ss_single" href="mailto:info@heedifi.com?subject=StatementSort%20single%20statement%20(%C2%A39)">Buy one statement for £9</a>
+<ul><li>If we can't read your statement reliably, your credit isn't used</li><li>You ask us to process it now, so once it's processed you can't cancel (see <a href="/terms.html#single">terms, section 14</a>)</li><li>Need more? Buy another from inside the app</li></ul>
+</div>
+<a class="btn btn-primary btn-lg paylink" data-plan="ss_single" href="mailto:info@heedifi.com?subject=StatementSort%20single%20statement%20(%C2%A39)">Buy one statement for £9</a>
+</div>
+
+<div class="guarantee" id="promise">
+<div class="g-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 8 10v11c0 9.6 6.7 17.6 16 20 9.3-2.4 16-10.4 16-20V10L24 4Z" fill="currentColor" opacity=".14"/><path d="M24 4 8 10v11c0 9.6 6.7 17.6 16 20 9.3-2.4 16-10.4 16-20V10L24 4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m17 23.5 4.8 4.8 9.4-9.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div>
+<h3>Our pre-order promise</h3>
+<ul class="g-list">
+<li><strong>Launch by 22 January 2027, or a full refund, automatically.</strong> You don't need to ask.</li>
+<li><strong>Changed your mind before launch?</strong> Email info@heedifi.com and we refund you in full, for any reason.</li>
+<li><strong>14 days to change your mind after launch.</strong> Cancel within 14 days of paying and we refund you in full, even if you have started using StatementSort.</li>
+<li><strong>No surprise price changes.</strong> Your founding price covers your first four quarters, and we email you before it changes. Cancel any time.</li>
+</ul>
+<p class="fine">You pay on Revolut's secure checkout page; we never see your card details. This promise is on top of your statutory rights, including your right to cancel. See our <a href="/terms.html">terms</a>.</p>
+</div>
 </div>
 </div></section>
 
-<section aria-labelledby="faq"><div class="wrap">
-<h2 id="faq">Questions</h2>
-<details><summary>Is StatementSort tax advice?</summary><div class="a"><p>No. Categories are suggestions to save you typing. You decide what is allowable and you are responsible for your tax return. If you're unsure, check HMRC's guidance or ask an accountant.</p></div></details><details><summary>Does it send my updates to HMRC?</summary><div class="a"><p>No. StatementSort is not HMRC-recognised software and is not affiliated with HMRC. It produces a spreadsheet. To send MTD quarterly updates you need <a href="https://makingtaxdigital.campaign.gov.uk/making-tax-digital-software" rel="noopener">HMRC-recognised software</a>, such as bridging software that reads spreadsheets.</p></div></details><details><summary>Which categories do you use?</summary><div class="a"><p>The expense headings used for self-employment (SA103) and UK property (SA105). You can change any category before you download.</p></div></details><details><summary>Which banks will it work with?</summary><div class="a"><p>It's designed for UK bank statement layouts. Tell us your bank on the waitlist form and we'll make sure it's covered at launch. If a statement can't be read reliably, the balance check will flag it and you won't be charged for it.</p></div></details><!-- updated 2026-12-11 product --><details><summary>What happens to my bank statements?</summary><div class="a"><p>Bank statements are sensitive. Statement files never leave your device: StatementSort reads them in your browser. Masked transaction text (date, description and amount, with account, card and sort-code numbers hidden) is sent for categorising and is not stored by us. Our AI provider, Anthropic, does not use API data for training and keeps it only for a limited period under its commercial terms. If StatementSort can't read your bank's layout, it shows you exactly what would be sent and asks first. Details are in our <a href="privacy.html">privacy notice</a>.</p></div></details><details><summary>Do I need this if I already use accounting software with a bank feed?</summary><div class="a"><p>Probably not. StatementSort is for people who keep their records in spreadsheets, or whose accountant asks for them that way.</p></div></details><details><summary>When do I need to start Making Tax Digital?</summary><div class="a"><p>If your qualifying income is over £30,000, you join from 6 April 2027. Check HMRC's guidance to confirm whether you're in.</p><p class="src">Source: <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" rel="noopener">HMRC press release</a></p></div></details>
+<!-- WHO WE ARE -->
+<section aria-labelledby="company"><div class="wrap wide">
+<div class="split">
+<div class="section-head">
+<p class="kicker">Who's behind StatementSort</p>
+<h2 id="company">A small UK company, in plain sight</h2>
+<p>StatementSort is made by Heedifi Ltd, a company registered in England and Wales. We build simple tools for sole traders and landlords who handle their own paperwork. You can check our details on Companies House, and email us at any time.</p>
+</div>
+<dl class="company-card">
+<div><dt>Company</dt><dd>Heedifi Ltd</dd></div>
+<div><dt>Company number</dt><dd><a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a> (Companies House)</dd></div>
+<div><dt>Registered office</dt><dd>66 Paul Street, London, EC2A 4NA</dd></div>
+<div><dt>Contact</dt><dd><a href="mailto:info@heedifi.com">info@heedifi.com</a></dd></div>
+<div><dt>Payments</dt><dd>Revolut secure checkout</dd></div>
+<div><dt>Your data</dt><dd>Statement files never leave your device. <a href="/privacy.html">Privacy notice</a></dd></div>
+</dl>
+</div>
 </div></section>
 
-<section aria-labelledby="waitlist" id="waitlist"><div class="wrap">
-<h2>Not ready to pay? Join the waitlist</h2>
-<p>We'll email you when StatementSort opens and before each quarterly update deadline.</p>
+<!-- FAQ -->
+<section aria-labelledby="faq" class="alt"><div class="wrap">
+<div class="section-head center">
+<p class="kicker">Questions</p>
+<h2 id="faq">Straight answers</h2>
+</div>
+<details><summary>Is StatementSort tax advice?</summary><div class="a"><p>No. Categories are suggestions to save you typing. You decide what is allowable and you are responsible for your tax return. If you're unsure, check HMRC's guidance or ask an accountant.</p></div></details>
+<details><summary>Does it send my updates to HMRC?</summary><div class="a"><p>No. StatementSort is not HMRC-recognised software and is not affiliated with HMRC. It produces a spreadsheet. To send MTD quarterly updates you need <a href="https://makingtaxdigital.campaign.gov.uk/making-tax-digital-software" rel="noopener">HMRC-recognised software</a>, such as bridging software that reads spreadsheets.</p></div></details>
+<details><summary>Which categories do you use?</summary><div class="a"><p>The expense headings used for self-employment (SA103) and UK property (SA105). You can change any category before you download.</p></div></details>
+<details><summary>Which banks will it work with?</summary><div class="a"><p>It's designed for UK bank statement layouts. Tell us your bank on the waitlist form and we'll make sure it's covered at launch. If a statement can't be read reliably, the balance check will flag it and you won't be charged for it.</p></div></details>
+<!-- updated 2026-12-11 product -->
+<details><summary>What happens to my bank statements?</summary><div class="a"><p>Bank statements are sensitive. Statement files never leave your device: StatementSort reads them in your browser. Masked transaction text (date, description and amount, with account, card and sort-code numbers hidden) is sent for categorising and is not stored by us. Our AI provider, Anthropic, does not use API data for training and keeps it only for a limited period under its commercial terms. If StatementSort can't read your bank's layout, it shows you exactly what would be sent and asks first. Details are in our <a href="/privacy.html">privacy notice</a>.</p></div></details>
+<details><summary>Why pay before launch?</summary><div class="a"><p>Founding members pay £19 a quarter instead of £29 for their first year. If we haven't launched by 22 January 2027 you get a full refund automatically, and you can ask for a full refund at any time before launch. If you need a statement sorted now, the £9 single statement works straight away.</p></div></details>
+<details><summary>Do I need this if I already use accounting software with a bank feed?</summary><div class="a"><p>Probably not. StatementSort is for people who keep their records in spreadsheets, or whose accountant asks for them that way.</p></div></details>
+<details><summary>When do I need to start Making Tax Digital?</summary><div class="a"><p>If your qualifying income is over £30,000, you join from 6 April 2027. Check HMRC's guidance to confirm whether you're in.</p><p class="src">Source: <a href="https://www.gov.uk/government/news/act-now-864000-sole-traders-and-landlords-face-new-tax-rules-in-two-months" rel="noopener">HMRC press release</a></p></div></details>
+</div></section>
+
+<!-- WAITLIST -->
+<section aria-labelledby="waitlist-h" id="waitlist"><div class="wrap">
+<div class="section-head center">
+<p class="kicker">Free waitlist</p>
+<h2 id="waitlist-h">Not ready to pay? Join the waitlist</h2>
+<p>We'll email you when StatementSort opens and before each quarterly update deadline. No payment, no obligation.</p>
+</div>
 <form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
 <input type="hidden" name="product" value="statement-sort">
 <input type="hidden" name="source" id="wl-source" value="direct">
 <div><label for="wl-email">Email address</label>
 <input type="email" id="wl-email" name="email" autocomplete="email" required></div>
+<div class="row2">
 <div><label for="wl-who">Which best describes you? <span class="opt">(optional)</span></label>
 <select id="wl-who" name="role"><option value="">Choose</option><option>Sole trader</option><option>Landlord</option><option>Both</option><option>Accountant or bookkeeper</option><option>Other</option></select></div>
 <div><label for="wl-bank">Which bank(s) do you use? <span class="opt">(optional)</span></label>
 <input type="text" id="wl-bank" name="banks" autocomplete="off"></div>
+</div>
 <div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
-<label for="wl-consent">Email me about StatementSort's launch, the founding offer and MTD quarterly deadlines. I can unsubscribe at any time. See the <a href="privacy.html">privacy notice</a>.</label></div>
+<label for="wl-consent">Email me about StatementSort's launch, the founding offer and MTD quarterly deadlines. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
 <p class="wl-error" role="alert"></p>
-<button class="btn btn-primary" type="submit">Join the waitlist</button>
+<button class="btn btn-primary btn-block" type="submit">Join the waitlist</button>
 </form>
 <!-- updated 2026-12-12 product -->
-<p class="fine">We'll send you an email to confirm your address first. You're only on the list once you confirm.</p>
+<p class="fine center">We'll send you an email to confirm your address first. You're only on the list once you confirm.</p>
 </div></section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="final-h"><div class="wrap wide final-inner">
+<div>
+<h2 id="final-h">Stop retyping bank statements</h2>
+<p>£19 a quarter for your first year. Full refund if we don't launch by 22 January 2027.</p>
+</div>
+<a class="btn btn-gold btn-lg paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order for £19 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div></section>
+
 </main>
 
+<div class="mobile-cta" aria-label="Pre-order">
+<p><b>£19</b> a quarter<br><span>Full refund promise</span></p>
+<a class="btn btn-primary paylink" data-plan="ss_founding_quarter" href="https://checkout.revolut.com/pay/b24fc7f9-306d-490e-8771-f71871d5ca19">Pre-order</a>
+</div>
+
 <footer><div class="wrap wide">
+<div class="foot-grid">
+<div>
+<p class="foot-brand"><img src="/img/mark.svg" alt="" width="28" height="28">StatementSort</p>
 <p>StatementSort is not tax advice. It is not HMRC-recognised software and is not affiliated with, endorsed by or part of HMRC or any government body.</p>
-<p>Heedifi Ltd, registered in England and Wales, company no. 17588604. Registered office: 66 Paul Street, London, England, EC2A 4NA.</p>
-<p><a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Pre-order terms</a> &middot; Contact: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p>
+</div>
+<div>
+<p class="foot-h">StatementSort</p>
+<ul class="foot-links"><li><a href="#how">How it works</a></li><li><a href="#data">Your data</a></li><li><a href="#pricing">Pricing</a></li><li><a href="/mtd-deadlines/">MTD quarterly deadlines</a></li></ul>
+</div>
+<div>
+<p class="foot-h">Company</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/terms.html">Terms</a></li><li><a href="https://registerready.heedifi.com/">RegisterReady, also by Heedifi</a></li></ul>
+</div>
+</div>
+<div class="foot-legal">
+<p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p>
+</div>
 </div></footer>
 <script defer src="js/landing.js"></script>
 <!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_SS: replace with this site's token before deploy (see README.md). -->
