@@ -1,0 +1,124 @@
+// Demo-mode API: same request/response shapes as the real Worker, answered in the browser.
+// Categorises with simple keyword rules. Nothing leaves the browser in demo mode.
+import { categoriesFor, BY_ID } from './categories.js';
+import { STATEMENTS_PER_QUARTER } from './config.js';
+
+const RULES = [
+  // [regex, category for self-employment, category for property, confidence]
+  [/\b(transfer to|tfr to|tfr from|transfer from|own account|savings|isa)\b/i, 'transfer', 'transfer', 0.85],
+  [/\bhmrc\b/i, 'personal', 'personal', 0.7],
+  [/\b(tesco|sainsbury|asda|morrisons|aldi|lidl|waitrose|co-op|netflix|spotify|deliveroo|just eat)\b/i, 'personal', 'personal', 0.75],
+  [/\b(mortgage|homeward)\b/i, null, 'prop_residential_finance_costs', 0.5],
+  [/\b(lettings? fees?|letting agent|management fee)\b/i, 'se_professional_fees', 'prop_professional_fees', 0.85],
+  [/\b(landlord ins|insurance|hiscox|aviva|direct line|axa)\b/i, 'se_premises', 'prop_rent_rates_insurance', 0.8],
+  [/\b(council tax|business rates|ground rent|service charge)\b/i, 'se_premises', 'prop_rent_rates_insurance', 0.8],
+  [/\b(gas safe|safety cert|epc|eicr)\b/i, 'se_other', 'prop_professional_fees', 0.6],
+  [/\b(plumbing|heating|electrical|roofing|decorat|b&q|wickes|homebase)\b/i, 'se_repairs', 'prop_repairs', 0.7],
+  [/\b(screwfix|travis perkins|toolstation|jewson|selco|howdens|timber)\b/i, 'se_cost_of_goods', 'prop_repairs', 0.8],
+  [/\b(shell|bp connect|esso|texaco|fuel|petrol|parking|ncp|trainline|national rail|tfl|uber)\b/i, 'se_travel', 'prop_travel', 0.8],
+  [/\b(vodafone|o2|ee limited|three|bt group|bt\b|sky|virgin media|royal mail|stationery|ryman|adobe|microsoft|google workspace)\b/i, 'se_office', 'prop_other', 0.8],
+  [/\b(google ads|facebook ads|meta ads|vistaprint|yell)\b/i, 'se_advertising', 'prop_other', 0.85],
+  [/\b(accountan|patel & co|solicitor|legal)\b/i, 'se_professional_fees', 'prop_professional_fees', 0.8],
+  [/\b(account fee|monthly fee|overdraft|interest charge|charges?)\b/i, 'se_financial_charges', 'prop_other', 0.75],
+  [/\b(amazon|amzn|ebay)\b/i, 'se_other', 'prop_other', 0.45],
+];
+const INCOME_RULES = [
+  [/\b(rent|lettings)\b/i, 'income_rental', 0.85],
+  [/\b(inv-?\d+|invoice|giro credit|bacs|faster payment from|fpi|ref inv)\b/i, 'income_turnover', 0.75],
+  [/\b(refund|deposit return)\b/i, 'transfer', 0.4],
+];
+
+function categoriseOne(desc, isIn, accountType) {
+  const allowed = new Set(categoriesFor(accountType).map((c) => c.id));
+  const prefProp = accountType === 'property';
+  if (isIn) {
+    if (/\b(transfer from|tfr from)\b/i.test(desc)) return ['transfer', 0.8];
+    for (const [re, cat, conf] of INCOME_RULES) {
+      let c = cat;
+      if (c === 'income_rental' && !allowed.has(c)) c = 'income_other';
+      if (c === 'income_turnover' && !allowed.has(c)) c = 'income_rental';
+      if (re.test(desc) && allowed.has(c)) return [c, conf];
+    }
+    return [allowed.has('income_turnover') ? 'income_turnover' : 'income_rental', 0.4];
+  }
+  for (const [re, se, prop, conf] of RULES) {
+    if (!re.test(desc)) continue;
+    let c = prefProp ? prop : (se || prop);
+    if (accountType === 'both' && /mortgage|letting|landlord|tenant|council tax|gas safe/i.test(desc)) c = prop || se;
+    if (c && allowed.has(c)) return [c, conf];
+  }
+  return [allowed.has('se_other') ? 'se_other' : 'prop_other', 0.3];
+}
+
+function delay(ms) { return new Promise((r) => setTimeout(r, ms)); }
+const err = (status, code, message) => ({ status, data: { error: { code, message } } });
+
+// Usage and the start-now confirmation live in sessionStorage so a QA tab keeps them across reloads.
+const store = {
+  get used() { return +(sessionStorage.getItem('ss.demo.used') || 0); },
+  set used(v) { sessionStorage.setItem('ss.demo.used', String(v)); },
+  get started() { return sessionStorage.getItem('ss.demo.started'); },
+  set started(v) { sessionStorage.setItem('ss.demo.started', v); },
+};
+const ENT = () => ({ id: 'demo-ent', product: 'ss', status: 'active', starts: '2027-01-22', ends: '2027-04-21', active: true, launched: true,
+  order_id: 'demo-order', amount: 1900, currency: 'GBP', access_confirmed_at: store.started || null });
+
+function toPence(s) {
+  const m = String(s).trim().match(/^([+-])?(\d+)\.(\d{2})$/);
+  if (!m) return null;
+  const p = +m[2] * 100 + +m[3];
+  return m[1] === '-' ? -p : p;
+}
+
+// Mirrors heedifi-api (src/ss.js, src/auth.js, src/me.js) request and response shapes.
+export async function mockFetch(method, path, body) {
+  await delay(120);
+  if (path === '/auth/request') return { status: 200, data: { ok: true } };
+  if (path === '/auth/verify') {
+    if (!body || !body.token || body.token === 'expired') return err(400, 'invalid_token', 'This sign-in link is invalid or has expired. Request a new one.');
+    return { status: 200, data: { session: 'demo-session-' + Math.random().toString(36).slice(2), email: 'demo@example.com' } };
+  }
+  if (path === '/auth/logout') return { status: 200, data: { ok: true } };
+  if (path === '/me' && method === 'GET') {
+    return { status: 200, data: { email: 'demo@example.com', entitlements: [ENT()], settings: { ss: { reminders: false } } } };
+  }
+  if (path === '/me/start') { store.started = new Date().toISOString(); return { status: 200, data: { entitlements: [ENT()] } }; }
+  if (path === '/ss/usage') {
+    return { status: 200, data: { used: store.used, limit: STATEMENTS_PER_QUARTER, max_pages: 30, period_start: '2027-01-22', period_end: '2027-04-21' } };
+  }
+  if (path === '/me/export') {
+    return { status: 200, data: { email: 'demo@example.com', entitlements: [ENT()], ss_usage: [{ usage_date: new Date().toISOString().slice(0, 10), page_count: 3, counted: 1 }],
+      note: 'StatementSort never stores your statements or the transactions read from them. Only this usage counter is kept.' } };
+  }
+  if (path === '/me' && method === 'DELETE') { sessionStorage.removeItem('ss.demo.used'); sessionStorage.removeItem('ss.demo.started'); return { status: 200, data: { deleted: true } }; }
+  if (path === '/ss/categorise') {
+    const { lines, account_type: at } = body || {};
+    if (!Array.isArray(lines) || !lines.length) return err(400, 'invalid_lines', 'lines must be a non-empty array of text lines.');
+    if (lines.length > 3000) return err(413, 'too_many_lines', 'A statement can have at most 3000 lines of text.');
+    if (!['self-employment', 'property', 'both'].includes(at)) return err(400, 'invalid_account_type', 'Bad account_type.');
+    if (store.used >= STATEMENTS_PER_QUARTER) return err(403, 'quota_exceeded', `You've used all ${STATEMENTS_PER_QUARTER} statements for this quarter.`);
+    await delay(200 + lines.length * 3);
+    let opening = null, closing = null, net = 0;
+    const transactions = [];
+    for (const l of lines) {
+      const parts = l.split(' | ');
+      if (/^opening balance$/i.test(parts[0])) { opening = toPence(parts[1]); continue; }
+      if (/^closing balance$/i.test(parts[0])) { closing = toPence(parts[1]); continue; }
+      const p = toPence(parts[parts.length - 1]);
+      if (p === null || parts.length < 3) continue;
+      const desc = parts.slice(1, -1).join(' | ');
+      const [category, confidence] = categoriseOne(desc, p > 0, at);
+      net += p;
+      transactions.push({ date: parts[0], description: desc, amount: Math.abs(p) / 100, direction: p > 0 ? 'in' : 'out',
+        category: BY_ID[category] ? category : 'uncategorised', confidence });
+    }
+    const check = opening === null || closing === null ? 'unavailable' : opening + net === closing ? 'ok' : 'mismatch';
+    const counted = transactions.length > 0 && check === 'ok';
+    if (counted) store.used = store.used + 1;
+    const res = { transactions, warnings: [], balance_check: check, usage: { counted, used: store.used, limit: STATEMENTS_PER_QUARTER } };
+    if (opening !== null) res.opening_balance = opening / 100;
+    if (closing !== null) res.closing_balance = closing / 100;
+    return { status: 200, data: res };
+  }
+  return err(404, 'not_found', 'Not found.');
+}
