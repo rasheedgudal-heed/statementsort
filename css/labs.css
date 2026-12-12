@@ -1,0 +1,21 @@
+/* Heedifi labs pages: tool card and results (shared with brand.css / landing.css) */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:1.5rem;margin:1.5rem 0}
+.tool h2{margin-top:0}
+.tool form{display:grid;gap:.9rem}
+.tool label{display:block;font-weight:600;margin-bottom:.3rem}
+.tool input,.tool select,.tool textarea{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid var(--line-2);border-radius:var(--r-sm);background:#fff;color:var(--ink)}
+.tool textarea{min-height:5.5rem;resize:vertical}
+.tool .row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:640px){.tool .row{grid-template-columns:1fr}}
+.tool .hint{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
+.t-out{margin-top:1.25rem;padding:1.1rem 1.2rem;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);outline:none}
+.t-big{font-size:1.2rem;margin:0 0 .5rem}
+.t-small{font-size:.85rem;color:var(--muted)}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}
+.t-list{list-style:none;padding:0;margin:.5rem 0}.t-list li{margin:.35rem 0}
+.t-table{width:100%;border-collapse:collapse;margin:.5rem 0 1rem}.t-table th,.t-table td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.offer{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:start}
+@media (max-width:820px){.offer{grid-template-columns:1fr}}
+.offer .price{background:var(--surface);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:1.4rem;box-shadow:var(--shadow)}
+.offer .amt{font-size:2rem;font-weight:700;margin:.2rem 0}
+.labnote{font-size:.85rem;color:var(--muted);border-left:3px solid var(--gold-line);padding-left:.8rem;margin:1.25rem 0}

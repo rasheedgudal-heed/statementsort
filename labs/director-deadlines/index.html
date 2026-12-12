@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/checkout https://heedifi-api.heedifi.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companies House deadline calculator: accounts and confirmation statement due dates</title>
+<meta name="description" content="Free calculator for directors of UK private limited companies: work out when your annual accounts and confirmation statement are due, and add reminders to your calendar.">
+<link rel="canonical" href="https://statementsort.heedifi.com/labs/director-deadlines/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heedifi">
+<meta property="og:title" content="Companies House deadline calculator: accounts and confirmation statement due dates">
+<meta property="og:description" content="Free calculator for directors of UK private limited companies: work out when your annual accounts and confirmation statement are due, and add reminders to your calendar.">
+<meta property="og:url" content="https://statementsort.heedifi.com/labs/director-deadlines/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/labs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When are a limited company's first accounts due?", "acceptedAnswer": {"@type": "Answer", "text": "For a private limited company, the first accounts are usually due 21 months after the date it was incorporated. After that, accounts are due 9 months after the end of each financial year."}}, {"@type": "Question", "name": "When is a confirmation statement due?", "acceptedAnswer": {"@type": "Answer", "text": "At least once every 12 months. You have 14 days after the end of your review period to file it."}}, {"@type": "Question", "name": "What happens if accounts are filed late?", "acceptedAnswer": {"@type": "Answer", "text": "Companies House charges an automatic penalty for private companies: £150 if up to 1 month late, rising to £1,500 if more than 6 months late. The penalty doubles if accounts were also late the year before."}}, {"@type": "Question", "name": "Is this Companies House?", "acceptedAnswer": {"@type": "Answer", "text": "No. Company Deadlines Watch is an independent service by Heedifi Ltd. It is not affiliated with Companies House or any government body."}}]}</script>
+</head>
+<body data-lab="lab-cdw">
+<a class="skip" href="#top">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="https://statementsort.heedifi.com/labs/director-deadlines/">Company Deadlines Watch</a>
+<nav class="nav" aria-label="Main"><a href="#tool">Free calculator</a><a href="#offer">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="head-cta"><a class="btn btn-primary btn-sm" href="#offer">Get alerts</a></div>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<p class="pill"><span class="dot" aria-hidden="true"></span>For directors of small UK limited companies</p>
+<h1>Never miss a Companies House filing deadline</h1>
+<p class="lede">Late accounts mean an automatic penalty from £150, and it doubles if you're late two years running. Work out your next due dates in 30 seconds, then let us remind you before every one.</p>
+</div></div>
+
+<section id="tool" aria-labelledby="tool-h"><div class="wrap">
+<div class="tool">
+<h2 id="tool-h">When are my accounts and confirmation statement due?</h2>
+<p>Enter your company's dates. You'll find them on the company's Companies House page.</p>
+<form id="co-form" novalidate>
+<div><label for="co-name">Company name <span class="opt">(optional)</span></label><input id="co-name" type="text" maxlength="80" autocomplete="organization"></div>
+<div class="row"><div><label for="co-inc">Incorporation date</label><input id="co-inc" type="date" required></div>
+<div><label for="co-cs">Date of last confirmation statement <span class="opt">(optional)</span></label><input id="co-cs" type="date"><p class="hint">Leave blank if you've never filed one.</p></div></div>
+<div><label for="co-ard">End date of the accounts you file next <span class="opt">(optional)</span></label><input id="co-ard" type="date"><p class="hint">Your accounting reference date. Leave blank and we'll work it out from the incorporation date.</p></div>
+<button class="btn btn-primary" type="submit">Show my deadlines</button>
+</form>
+<div class="t-out" id="co-out" tabindex="-1" aria-live="polite" hidden></div>
+</div>
+<p class="labnote">Runs in your browser: nothing you enter is sent to us. Uses the standard rules for private limited companies (first accounts 21 months after incorporation, then 9 months after the period end; confirmation statement within 14 days of the review date). Always check the official dates on Companies House.</p>
+</div></section>
+
+<section id="offer" aria-labelledby="offer-h" class="alt"><div class="wrap wide">
+<div class="offer">
+<div class="section-head">
+<p class="kicker">Deadline alerts</p>
+<h2 id="offer-h">Alerts before every filing, for £5 a month</h2>
+<p>We watch your companies on Companies House and email you well before each deadline, so you're never paying a late-filing penalty.</p>
+<ul class="ticks"><li>Email reminders 60, 30, 14 and 3 days before each due date</li><li>Accounts, confirmation statement and any changes Companies House records</li><li>Up to 3 companies on one plan</li><li>Cancel any time</li></ul>
+</div>
+<div class="price">
+<p class="label">Founding price</p>
+<p class="amt">£5 a month</p>
+<p>Locked in for your first year.</p>
+<a class="btn btn-primary btn-lg btn-block paylink" data-plan="lab_cdw_founding" href="mailto:info@heedifi.com?subject=Pre-order%3A%20Company%20Deadlines%20Watch%20%28%C2%A35/month%29">Pre-order alerts <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<p class="fine">Alerts start by 9 January 2027. If they don't, you get a full refund automatically.</p>
+</div>
+</div>
+</div></section>
+
+<section id="waitlist" aria-labelledby="wl-h"><div class="wrap">
+<div class="section-head center"><h2 id="wl-h">Not ready to buy? Get the launch email</h2><p>One email when alerts go live. No spam.</p></div>
+<form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
+<input type="hidden" name="product" value="lab-cdw">
+<input type="hidden" name="source" id="wl-source" value="direct">
+<div><label for="wl-email">Email address</label><input type="email" id="wl-email" name="email" autocomplete="email" required></div>
+<div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
+<label for="wl-consent">Email me about Company Deadlines Watch's launch and offers. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
+<button class="btn btn-primary btn-block" type="submit">Notify me</button>
+</form>
+</div></section>
+
+<section id="faq" aria-labelledby="faq-h" class="alt"><div class="wrap">
+<div class="section-head center"><h2 id="faq-h">Questions</h2></div>
+<div class="faq">
+<details><summary>When are a limited company's first accounts due?</summary><div class='a'><p>For a private limited company, the first accounts are usually due 21 months after the date it was incorporated. After that, accounts are due 9 months after the end of each financial year.</p></div></details>
+<details><summary>When is a confirmation statement due?</summary><div class='a'><p>At least once every 12 months. You have 14 days after the end of your review period to file it.</p></div></details>
+<details><summary>What happens if accounts are filed late?</summary><div class='a'><p>Companies House charges an automatic penalty for private companies: £150 if up to 1 month late, rising to £1,500 if more than 6 months late. The penalty doubles if accounts were also late the year before.</p></div></details>
+<details><summary>Is this Companies House?</summary><div class='a'><p>No. Company Deadlines Watch is an independent service by Heedifi Ltd. It is not affiliated with Companies House or any government body.</p></div></details>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap wide">
+<p>Company Deadlines Watch is a new product being tested by Heedifi Ltd. It is independent, not affiliated with Companies House or any government body, and not legal or accounting advice.</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/terms.html">Terms</a></li></ul>
+<div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p></div>
+</div></footer>
+<script defer src="/js/labs.js"></script>
+<script defer src="/js/funnel.js" data-site="lab"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "228b13600c8a42739315859d781ea232"}'></script>
+</body>
+</html>

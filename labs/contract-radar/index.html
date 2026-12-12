@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/checkout https://heedifi-api.heedifi.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice period and auto-renewal calculator: when must I cancel?</title>
+<meta name="description" content="Free calculator: enter a contract's renewal date and notice period to see the last day to cancel before it auto-renews, and add a reminder to your calendar.">
+<link rel="canonical" href="https://statementsort.heedifi.com/labs/contract-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heedifi">
+<meta property="og:title" content="Notice period and auto-renewal calculator: when must I cancel?">
+<meta property="og:description" content="Free calculator: enter a contract's renewal date and notice period to see the last day to cancel before it auto-renews, and add a reminder to your calendar.">
+<meta property="og:url" content="https://statementsort.heedifi.com/labs/contract-radar/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/labs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out a notice deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Take the renewal or end date and count back the notice period. If the notice is in months, count back calendar months. Many contracts need notice to arrive before that date and in writing, so check the wording."}}, {"@type": "Question", "name": "What if I've missed the deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Read the contract: some let you cancel for the next term only, and consumer-style protections rarely apply to business contracts. Ask the supplier, in writing, what your options are."}}, {"@type": "Question", "name": "Who is Radar for?", "acceptedAnswer": {"@type": "Answer", "text": "Small businesses and teams with more contracts than they can remember: software subscriptions, phone and broadband, leases, insurance, equipment rental."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Radar tracks dates you can check. It is not legal advice."}}]}</script>
+</head>
+<body data-lab="lab-cer">
+<a class="skip" href="#top">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="https://statementsort.heedifi.com/labs/contract-radar/">Contract Expiry Radar</a>
+<nav class="nav" aria-label="Main"><a href="#tool">Free calculator</a><a href="#offer">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="head-cta"><a class="btn btn-primary btn-sm" href="#offer">Join the pilot</a></div>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+<p class="pill"><span class="dot" aria-hidden="true"></span>For small businesses with software and supplier contracts</p>
+<h1>Stop paying for contracts that renewed without you noticing</h1>
+<p class="lede">Software, phone lines, leases, insurance: most business contracts renew automatically unless you give notice in time. Find your cancel-by date now, and let Radar track every contract for you.</p>
+</div></div>
+
+<section id="tool" aria-labelledby="tool-h"><div class="wrap">
+<div class="tool">
+<h2 id="tool-h">When is my last day to give notice?</h2>
+<p>Enter the contract's renewal (or end) date and the notice period it asks for.</p>
+<form id="notice-form" novalidate>
+<div><label for="n-name">Contract <span class="opt">(optional)</span></label><input id="n-name" type="text" maxlength="80" placeholder="e.g. Phone system"></div>
+<div class="row"><div><label for="n-renew">Renewal or end date</label><input id="n-renew" type="date" required></div>
+<div><label for="n-num">Notice period</label><div class="row"><input id="n-num" type="number" min="0" max="3650" value="30" required><select id="n-unit" aria-label="Unit"><option value="days">days</option><option value="months">months</option></select></div></div></div>
+<button class="btn btn-primary" type="submit">Show my deadline</button>
+</form>
+<div class="t-out" id="notice-out" tabindex="-1" aria-live="polite" hidden></div>
+</div>
+<p class="labnote">Runs in your browser: nothing you enter is sent to us. A guide only: your contract's wording decides how and when notice must be given.</p>
+</div></section>
+
+<section id="offer" aria-labelledby="offer-h" class="alt"><div class="wrap wide">
+<div class="offer">
+<div class="section-head">
+<p class="kicker">Founding pilot</p>
+<h2 id="offer-h">Every renewal tracked for your whole team</h2>
+<p>Upload your contracts. Radar pulls out each renewal date, notice period and price, then emails the right person before every cancel-by date.</p>
+<ul class="ticks"><li>Upload PDFs or forward contract emails</li><li>Renewal date, notice period and price pulled out for you to check</li><li>Reminders to you or a colleague 60, 30 and 7 days before each deadline</li><li>One dashboard of everything you pay for, and when</li></ul>
+</div>
+<div class="price">
+<p class="label">Founding pilot</p>
+<p class="amt">£29 a month</p>
+<p>Up to 50 contracts. Price locked for your first year.</p>
+<a class="btn btn-primary btn-lg btn-block paylink" data-plan="lab_cer_founding" href="mailto:info@heedifi.com?subject=Pilot%3A%20Contract%20Expiry%20Radar%20%28%C2%A329/month%29">Join the founding pilot <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<p class="fine">The pilot starts by 9 January 2027. If it doesn't, you get a full refund automatically.</p>
+</div>
+</div>
+</div></section>
+
+<section id="waitlist" aria-labelledby="wl-h"><div class="wrap">
+<div class="section-head center"><h2 id="wl-h">Not ready to buy? Get the launch email</h2><p>One email when Radar launches. No spam.</p></div>
+<form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
+<input type="hidden" name="product" value="lab-cer">
+<input type="hidden" name="source" id="wl-source" value="direct">
+<div><label for="wl-email">Email address</label><input type="email" id="wl-email" name="email" autocomplete="email" required></div>
+<div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
+<label for="wl-consent">Email me about Contract Expiry Radar's launch and offers. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
+<button class="btn btn-primary btn-block" type="submit">Notify me</button>
+</form>
+</div></section>
+
+<section id="faq" aria-labelledby="faq-h" class="alt"><div class="wrap">
+<div class="section-head center"><h2 id="faq-h">Questions</h2></div>
+<div class="faq">
+<details><summary>How do I work out a notice deadline?</summary><div class='a'><p>Take the renewal or end date and count back the notice period. If the notice is in months, count back calendar months. Many contracts need notice to arrive before that date and in writing, so check the wording.</p></div></details>
+<details><summary>What if I've missed the deadline?</summary><div class='a'><p>Read the contract: some let you cancel for the next term only, and consumer-style protections rarely apply to business contracts. Ask the supplier, in writing, what your options are.</p></div></details>
+<details><summary>Who is Radar for?</summary><div class='a'><p>Small businesses and teams with more contracts than they can remember: software subscriptions, phone and broadband, leases, insurance, equipment rental.</p></div></details>
+<details><summary>Is this legal advice?</summary><div class='a'><p>No. Radar tracks dates you can check. It is not legal advice.</p></div></details>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap wide">
+<p>Contract Expiry Radar is a new product being tested by Heedifi Ltd. It is not legal advice.</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/terms.html">Terms</a></li></ul>
+<div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p></div>
+</div></footer>
+<script defer src="/js/labs.js"></script>
+<script defer src="/js/funnel.js" data-site="lab"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "228b13600c8a42739315859d781ea232"}'></script>
+</body>
+</html>
