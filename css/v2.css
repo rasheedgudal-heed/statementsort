@@ -1,0 +1,99 @@
+/* Heedifi brand system v2 (Brand & Conversion, 12 Dec 2026).
+   Loads LAST on every page. Moves the look away from the common "AI landing page" template
+   (cream paper, serif + Inter, pills, glows, fake browser chrome, icon bullets, stat cards)
+   towards a printed, ledger-like finish: IBM Plex type, white paper, hairline rules, square corners. */
+
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-600.woff2") format("woff2");font-weight:550 650;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/plex-sans-700.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/plex-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/plex-mono-500.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+
+:root{
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --serif:var(--sans);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --paper:#fff;--paper-2:#f3f4f2;--surface:#fff;
+  --line:#dcdfdc;--line-2:#c4c9c5;
+  --r-sm:3px;--r:4px;--r-lg:4px;
+  --shadow-sm:none;--shadow:none;--shadow-lg:0 1px 0 var(--line),0 18px 30px -24px rgba(19,32,47,.35);
+}
+body{font-feature-settings:normal;font-size:1.03rem;line-height:1.62}
+h1,h2{font-weight:600;letter-spacing:-.022em}
+h1{line-height:1.08}
+h3{font-weight:600}
+@media (min-width:48rem){h1{font-size:2.75rem}}
+@media (min-width:60rem){.hero h1{font-size:3rem}}
+
+/* Labels: mono, sentence case, no wide tracking */
+.eyebrow,.kicker,.pv-k,.tl-m,.foot-h,thead th,.tag{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:500}
+.eyebrow,.kicker{font-size:.84rem;color:var(--accent-ink);padding-top:.7rem;border-top:2px solid var(--accent);display:inline-block}
+.foot-h{font-size:.82rem;color:#9aa5b1}
+.tag{border-radius:2px}
+
+/* Hero: no glow, no announcement pill */
+.hero{background:var(--paper)}
+.pill{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;box-shadow:none;padding:.1rem 0 .1rem .7rem;font-family:var(--mono);font-weight:500;font-size:.86rem;color:var(--accent-ink)}
+.pill .dot{display:none}
+
+/* Trust row: plain text with rules, no icon bullets */
+.trust-row{gap:.4rem 1.6rem;font-weight:500}
+.trust-row svg{display:none}
+
+/* Buttons: square, flat */
+.btn{border-radius:var(--r-sm);font-weight:600}
+.btn-primary{box-shadow:none}
+.btn .arrow{display:none}
+
+/* Product preview: a printed sheet, not a fake browser window */
+.preview{border:1px solid var(--line-2);border-radius:2px}
+.chrome{background:var(--paper);border-bottom:1px solid var(--ink);padding:.55rem 1rem}
+.chrome span{display:none}
+.chrome b{margin:0;padding:0;border:0;background:none;font-family:var(--mono);font-size:.74rem;max-width:none}
+.pv-window{border-radius:0;border-width:0 0 0 3px;border-color:var(--accent)}
+.pv-region{font-family:var(--sans)}
+.pv-dates{font-family:var(--mono);font-size:.82rem}
+.pv-bar,.pv-bar i{border-radius:0}
+.pv-prop{border-radius:0;border-width:0 0 1px;padding:.6rem 0}
+.chips li{border-radius:2px;font-weight:500}
+.pv-btn{border-radius:2px}
+.preview figcaption{background:var(--paper-2)}
+.badge-founding{transform:none;border-radius:2px;box-shadow:none;top:-1rem}
+.badge-founding b{font-family:var(--sans)}
+
+/* Region timeline: a table, not a card */
+.timeline{border-radius:0;box-shadow:none;border-width:1px 0;border-color:var(--ink) var(--line) var(--line)}
+.timeline li{padding-left:.2rem;padding-right:.2rem}
+.tl-d{font-family:var(--mono);font-size:.8rem}
+.timeline li.first{background:none;box-shadow:inset 3px 0 0 var(--accent);padding-left:.8rem}
+
+/* Facts: figures between rules, like an annual report */
+.facts{gap:0;border-top:1px solid var(--ink)}
+.fact{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:1rem 1rem 1rem 0}
+.fact b{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+@media (min-width:48rem){.fact+.fact{border-left:1px solid var(--line);padding-left:1rem}}
+
+/* Steps: numbered like a document */
+.steps li::before{border-radius:0;background:none;color:var(--accent-ink);font-family:var(--mono);font-weight:500;border-top:2px solid var(--accent);place-items:start;width:auto;height:auto;padding-top:.2rem}
+
+/* Ticks: a simple tick, no tinted circle */
+.ticks li::before{background-color:transparent;border-radius:0}
+
+/* Cards, notices, FAQ, forms */
+.card,.price,.company-card,form.wl,details,.independent,.notice,table,.tw,.cta-box{border-radius:var(--r);box-shadow:none}
+details[open]{box-shadow:none}
+.independent svg{display:none}
+.independent{border-left:3px solid var(--ink-2)}
+.price{border-color:var(--line-2)}
+.price .amt{font-family:var(--sans);font-weight:600;letter-spacing:-.03em}
+.price .ribbon,.ribbon{border-radius:0}
+.mobile-cta b{font-family:var(--sans)}
+section.alt{background:var(--paper-2)}
+.mark{border-radius:3px}
+.steps li::before{content:counter(s,decimal-leading-zero);width:2.2rem}
+.price .label,.ribbon{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:500}
+.guarantee svg{display:none}
+.guarantee{border-radius:var(--r)}
+section.tint{background:var(--paper-2);border-top-color:var(--line)}
