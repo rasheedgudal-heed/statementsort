@@ -19,3 +19,10 @@
 .offer .price{background:var(--surface);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:1.4rem;box-shadow:var(--shadow)}
 .offer .amt{font-size:2rem;font-weight:700;margin:.2rem 0}
 .labnote{font-size:.85rem;color:var(--muted);border-left:3px solid var(--gold-line);padding-left:.8rem;margin:1.25rem 0}
+/* Brand gate 12 Dec: product mark, "by Heedifi", hero visual */
+.brand img{border-radius:8px}
+@media (min-width:421px){.brand .by{display:inline}}
+.brand .by{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:.1rem;align-self:flex-end;padding-bottom:.2rem}
+@media (max-width:420px){.brand .by{display:none}}
+footer .foot-brand{display:flex;align-items:center;gap:.5rem;font-weight:700;color:#fff;font-size:1.05rem}
+footer .foot-brand img{border-radius:7px}
