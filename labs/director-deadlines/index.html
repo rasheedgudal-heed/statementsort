@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/checkout https://heedifi-api.heedifi.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Companies House deadline calculator: accounts and confirmation statement due dates</title>
-<meta name="description" content="Free calculator for directors of UK private limited companies: work out when your annual accounts and confirmation statement are due, and add reminders to your calendar.">
+<title>Company Filing Deadlines Checker: Accounts &amp; Confirmation Statement</title>
+<meta name="description" content="Enter your company's dates to see when your accounts and confirmation statement are due at Companies House. Free, instant, no sign-up.">
 <link rel="canonical" href="https://statementsort.heedifi.com/labs/director-deadlines/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heedifi">
-<meta property="og:title" content="Companies House deadline calculator: accounts and confirmation statement due dates">
-<meta property="og:description" content="Free calculator for directors of UK private limited companies: work out when your annual accounts and confirmation statement are due, and add reminders to your calendar.">
+<meta property="og:title" content="Company Filing Deadlines Checker: Accounts &amp; Confirmation Statement">
+<meta property="og:description" content="Enter your company's dates to see when your accounts and confirmation statement are due at Companies House. Free, instant, no sign-up.">
 <meta property="og:url" content="https://statementsort.heedifi.com/labs/director-deadlines/">
 <meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#1f3f7a">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/brand.css">
 <link rel="stylesheet" href="/css/landing.css">
 <link rel="stylesheet" href="/css/labs.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When are a limited company's first accounts due?", "acceptedAnswer": {"@type": "Answer", "text": "For a private limited company, the first accounts are usually due 21 months after the date it was incorporated. After that, accounts are due 9 months after the end of each financial year."}}, {"@type": "Question", "name": "When is a confirmation statement due?", "acceptedAnswer": {"@type": "Answer", "text": "At least once every 12 months. You have 14 days after the end of your review period to file it."}}, {"@type": "Question", "name": "What happens if accounts are filed late?", "acceptedAnswer": {"@type": "Answer", "text": "Companies House charges an automatic penalty for private companies: £150 if up to 1 month late, rising to £1,500 if more than 6 months late. The penalty doubles if accounts were also late the year before."}}, {"@type": "Question", "name": "Is this Companies House?", "acceptedAnswer": {"@type": "Answer", "text": "No. Company Deadlines Watch is an independent service by Heedifi Ltd. It is not affiliated with Companies House or any government body."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I find my company's dates?", "acceptedAnswer": {"@type": "Answer", "text": "On the company's Companies House page: search your company name at find-and-update.company-information.service.gov.uk. It shows the incorporation date, the accounting reference date and the last confirmation statement."}}, {"@type": "Question", "name": "When are a private company's accounts due?", "acceptedAnswer": {"@type": "Answer", "text": "First accounts are due 21 months after the date the company registered with Companies House. After that, accounts are due 9 months after the company's financial year ends. Source: GOV.UK, Accounts and tax returns for private limited companies."}}, {"@type": "Question", "name": "What is the confirmation statement deadline?", "acceptedAnswer": {"@type": "Answer", "text": "You must file at least one confirmation statement every 12 months, and you can file it up to 14 days after the review period ends. Source: GOV.UK, Running a limited company: confirmation statement."}}, {"@type": "Question", "name": "What happens if accounts are late?", "acceptedAnswer": {"@type": "Answer", "text": "Companies House charges private companies an automatic penalty: £150 up to 1 month late, £375 for 1 to 3 months, £750 for 3 to 6 months and £1,500 for more than 6 months. It doubles if accounts are late two years in a row. Source: GOV.UK, Penalties for late filing."}}, {"@type": "Question", "name": "Is this official?", "acceptedAnswer": {"@type": "Answer", "text": "No. Company Deadlines Watch is an independent tool by Heedifi Ltd, not affiliated with Companies House or any government body. File on GOV.UK or through your accountant."}}]}</script>
 </head>
 <body data-lab="lab-cdw">
 <a class="skip" href="#top">Skip to content</a>
@@ -31,8 +31,8 @@
 <main id="top">
 <div class="hero"><div class="wrap">
 <p class="pill"><span class="dot" aria-hidden="true"></span>For directors of small UK limited companies</p>
-<h1>Never miss a Companies House filing deadline</h1>
-<p class="lede">Late accounts mean an automatic penalty from £150, and it doubles if you're late two years running. Work out your next due dates in 30 seconds, then let us remind you before every one.</p>
+<h1>When are my company's accounts and confirmation statement due?</h1>
+<p class="lede">Enter your company's dates and see your next accounts and confirmation statement deadlines, how many days are left, and whether anything is overdue. Late accounts mean an automatic penalty from £150. Then get an email reminder before each one, for £5 a month.</p>
 </div></div>
 
 <section id="tool" aria-labelledby="tool-h"><div class="wrap">
@@ -85,10 +85,11 @@
 <section id="faq" aria-labelledby="faq-h" class="alt"><div class="wrap">
 <div class="section-head center"><h2 id="faq-h">Questions</h2></div>
 <div class="faq">
-<details><summary>When are a limited company's first accounts due?</summary><div class='a'><p>For a private limited company, the first accounts are usually due 21 months after the date it was incorporated. After that, accounts are due 9 months after the end of each financial year.</p></div></details>
-<details><summary>When is a confirmation statement due?</summary><div class='a'><p>At least once every 12 months. You have 14 days after the end of your review period to file it.</p></div></details>
-<details><summary>What happens if accounts are filed late?</summary><div class='a'><p>Companies House charges an automatic penalty for private companies: £150 if up to 1 month late, rising to £1,500 if more than 6 months late. The penalty doubles if accounts were also late the year before.</p></div></details>
-<details><summary>Is this Companies House?</summary><div class='a'><p>No. Company Deadlines Watch is an independent service by Heedifi Ltd. It is not affiliated with Companies House or any government body.</p></div></details>
+<details><summary>Where do I find my company's dates?</summary><div class='a'><p>On the company's Companies House page: search your company name at find-and-update.company-information.service.gov.uk. It shows the incorporation date, the accounting reference date and the last confirmation statement.</p></div></details>
+<details><summary>When are a private company's accounts due?</summary><div class='a'><p>First accounts are due 21 months after the date the company registered with Companies House. After that, accounts are due 9 months after the company's financial year ends. Source: GOV.UK, Accounts and tax returns for private limited companies.</p></div></details>
+<details><summary>What is the confirmation statement deadline?</summary><div class='a'><p>You must file at least one confirmation statement every 12 months, and you can file it up to 14 days after the review period ends. Source: GOV.UK, Running a limited company: confirmation statement.</p></div></details>
+<details><summary>What happens if accounts are late?</summary><div class='a'><p>Companies House charges private companies an automatic penalty: £150 up to 1 month late, £375 for 1 to 3 months, £750 for 3 to 6 months and £1,500 for more than 6 months. It doubles if accounts are late two years in a row. Source: GOV.UK, Penalties for late filing.</p></div></details>
+<details><summary>Is this official?</summary><div class='a'><p>No. Company Deadlines Watch is an independent tool by Heedifi Ltd, not affiliated with Companies House or any government body. File on GOV.UK or through your accountant.</p></div></details>
 </div>
 </div></section>
 </main>
