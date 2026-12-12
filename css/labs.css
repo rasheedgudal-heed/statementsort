@@ -26,3 +26,4 @@
 @media (max-width:420px){.brand .by{display:none}}
 footer .foot-brand{display:flex;align-items:center;gap:.5rem;font-weight:700;color:#fff;font-size:1.05rem}
 footer .foot-brand img{border-radius:7px}
+@media (max-width:52rem){.hero-visual{display:none}}
