@@ -97,3 +97,5 @@ section.alt{background:var(--paper-2)}
 .guarantee svg{display:none}
 .guarantee{border-radius:var(--r)}
 section.tint{background:var(--paper-2);border-top-color:var(--line)}
+.why-free{font-size:.95rem;color:var(--ink-2);border-left:3px solid var(--accent);padding:.1rem 0 .1rem .8rem;margin:0 0 1.3rem;max-width:36rem}
+.why-free strong{color:var(--ink)}
