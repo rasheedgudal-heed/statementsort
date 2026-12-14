@@ -43,21 +43,28 @@ throw new Error('HTTP '+r.status);})
    works with JavaScript off. data-plan on the button picks the plan from the API's price table. */
 (function(){
 var API_BASE=HEEDIFI_API_BASE;
-var PRODUCT='ss',TIMEOUT_MS=4000;
+var PRODUCT='ss',TIMEOUT_MS=10000;
 if(!window.fetch||!window.AbortController||!window.URLSearchParams)return;
 function utm(q,k){var v=q.get(k);return v?v.slice(0,100):null;}
+function fail(a,fallback,msg){
+if(/^https:\/\/checkout\.revolut\.com\//.test(fallback)){location.href=fallback;return;}
+a.textContent='Try again';a.removeAttribute('aria-busy');a.removeAttribute('aria-disabled');
+var n=a.nextElementSibling;if(!n||!n.classList||!n.classList.contains('pay-err')){n=document.createElement('p');n.className='pay-err fine';n.setAttribute('role','status');a.parentNode.insertBefore(n,a.nextSibling);}
+n.textContent='';n.appendChild(document.createTextNode(msg+' Or email '));var m=document.createElement('a');m.href=fallback;m.textContent='info@heedifi.com';n.appendChild(m);n.appendChild(document.createTextNode(' and we’ll send you a payment link.'));
+}
 function start(a){
 var fallback=a.href,label=a.textContent,done=false,ctl=new AbortController(),q=new URLSearchParams(location.search);
 function go(u){if(done)return;done=true;clearTimeout(t);location.href=u;}
-var t=setTimeout(function(){ctl.abort();go(fallback);},TIMEOUT_MS);
+function bad(msg){if(done)return;done=true;clearTimeout(t);fail(a,fallback,msg);}
+var t=setTimeout(function(){ctl.abort();bad('Checkout is taking longer than usual.');},TIMEOUT_MS);
 a.setAttribute('aria-busy','true');a.setAttribute('aria-disabled','true');a.dataset.label=label;a.textContent='Opening secure checkout…';
 var body={product:PRODUCT,utm_source:utm(q,'utm_source'),utm_medium:utm(q,'utm_medium'),utm_campaign:utm(q,'utm_campaign')};
 if(a.dataset.plan){body.plan=a.dataset.plan;}
 fetch(API_BASE+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:ctl.signal,
 body:JSON.stringify(body)})
-.then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+.then(function(r){if(r.status===429)throw new Error('busy');if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
 .then(function(d){var u=new URL(d&&d.checkout_url);if(u.protocol!=='https:')throw new Error('bad url');go(u.href);})
-.catch(function(){go(fallback);});
+.catch(function(e){bad(e&&e.message==='busy'?'Too many attempts from here. Please wait a few minutes.':'Checkout didn\u2019t open.');});
 }
 var links=document.querySelectorAll('a.paylink');
 Array.prototype.forEach.call(links,function(a){a.addEventListener('click',function(ev){
