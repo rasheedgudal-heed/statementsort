@@ -1,0 +1,47 @@
+name: IndexNow ping
+
+# Tells Bing (and through it DuckDuckGo, Yahoo, Ecosia and ChatGPT search),
+# Yandex, Seznam and Naver about every page in sitemap.xml after a deploy.
+# Free, no account needed: the key file at the site root proves ownership.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'   # weekly re-ping, Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          set -euo pipefail
+          HOST=$(tr -d '[:space:]' < CNAME)
+          KEYFILE=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1)
+          KEY=${KEYFILE%.txt}
+          # wait for GitHub Pages to serve the key file (deploy lag)
+          for i in $(seq 1 20); do
+            if curl -fsS "https://$HOST/$KEYFILE" | grep -q "$KEY"; then break; fi
+            echo "key file not live yet ($i)"; sleep 20
+          done
+          curl -fsS "https://$HOST/$KEYFILE" | grep -q "$KEY"
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<loc>//;s/<\/loc>//' | jq -R . | jq -s .)
+          BODY=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEYFILE" --argjson urls "$URLS" \
+            '{host:$host,key:$key,keyLocation:$loc,urlList:$urls}')
+          echo "$BODY" | jq '.urlList | length' 
+          CODE=$(curl -sS -o /tmp/out -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          cat /tmp/out || true
+          echo "IndexNow HTTP $CODE"
+          # 200 = accepted, 202 = accepted pending key check
+          [ "$CODE" = "200" ] || [ "$CODE" = "202" ]
