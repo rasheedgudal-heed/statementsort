@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<!-- Bank statement converter (stream E2, 16 Dec 2026). The statement is read in the browser by /js/convert.js; no inline scripts or styles. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/checkout https://heedifi-api.heedifi.workers.dev/convert/unlock https://heedifi-api.heedifi.workers.dev/e; worker-src 'self'; base-uri 'none'; object-src 'none'; font-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank statement to Excel converter: PDF to Excel and CSV for £3</title>
+<meta name="description" content="Convert a PDF bank statement to Excel or CSV in your browser. Free preview, £3 per statement, no subscription, no account. Your statement is never uploaded.">
+<link rel="canonical" href="https://statementsort.heedifi.com/bank-statement-converter/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bank statement to Excel converter: PDF to Excel and CSV for £3">
+<meta property="og:description" content="Convert a PDF bank statement to Excel or CSV in your browser. Free preview, £3 per statement, no subscription, no account. Your statement is never uploaded.">
+<meta property="og:url" content="https://statementsort.heedifi.com/bank-statement-converter/">
+<meta property="og:image" content="https://statementsort.heedifi.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/convert.css">
+<link rel="stylesheet" href="/css/v2.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bank statement converter", "url": "https://statementsort.heedifi.com/bank-statement-converter/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "description": "Convert a PDF bank statement to Excel or CSV in your browser. Free preview, £3 per statement, no subscription, no account. Your statement is never uploaded.", "offers": {"@type": "Offer", "price": "3.00", "priceCurrency": "GBP"}, "provider": {"@type": "Organization", "name": "Heedifi Ltd", "url": "https://heedifi.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my statement uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The converter reads your PDF in your own browser, on your device. The statement is never sent to us or stored by us. Only the payment goes through Revolut, and the payment carries no statement data."}}, {"@type": "Question", "name": "Which banks does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "It reads text-based PDF statements downloaded from online banking, with a table of dates, descriptions and amounts. Many UK bank and card layouts work. Try yours: the preview is free, and you only pay once you can see your transactions read correctly."}}, {"@type": "Question", "name": "What do I get?", "acceptedAnswer": {"@type": "Answer", "text": "An Excel file (.xlsx) and a CSV file with one row per transaction: date, description, money in, money out, a signed amount and the running balance where the statement shows one. A summary sheet shows the totals and the balance check."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "£3 per statement, paid once by card through Revolut. No subscription, no account and nothing renews. Heedifi Ltd is not VAT registered, so there is no VAT to add."}}, {"@type": "Question", "name": "What if it gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Before you pay, the preview shows the number of transactions, the totals and whether the opening balance plus money in minus money out equals the closing balance. If your file is wrong or won't open, email info@heedifi.com within 14 days for a full refund."}}, {"@type": "Question", "name": "Can it read scanned or photographed statements?", "acceptedAnswer": {"@type": "Answer", "text": "No. A scanned page is a picture with no text in it. Download the statement as a PDF from your online banking instead."}}, {"@type": "Question", "name": "Does it work with a password-protected PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the password in the converter; it is used in your browser only."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="/" aria-label="StatementSort home"><img src="/img/mark.svg" alt="" width="32" height="32">StatementSort</a>
+<nav class="nav" aria-label="Main"><a href="/mtd-deadlines/">MTD deadlines</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a></nav>
+<div class="head-cta"><a class="btn btn-primary btn-sm" href="/#pricing">From £9</a></div>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="hero">
+<p class="eyebrow">£3 per statement · no subscription · no account</p>
+<h1>Bank statement to Excel converter</h1>
+<p class="lede">Turn a PDF bank statement into an Excel spreadsheet or CSV file in seconds. Your statement is read in this browser and never uploaded. See a free preview first, then pay £3 to download.</p>
+</div>
+
+<section aria-labelledby="tool-h" class="cv-section">
+<h2 id="tool-h" class="sr-only">Convert your statement</h2>
+<div id="converter" class="cv-box"><noscript><p>The converter needs JavaScript, because it reads your statement in your browser.</p></noscript></div>
+<p class="fine">Not financial or tax advice. Always check the file against your statement. StatementSort is made by Heedifi Ltd and is not affiliated with any bank.</p>
+</section>
+
+<section aria-labelledby="why-h"><h2 id="why-h">Why use this converter</h2>
+<ul class="ticks">
+<li><strong>Never uploaded.</strong> Most converters upload your statement to their servers. This one reads it on your device, so there is nothing for us to store or delete.</li>
+<li><strong>Pay per statement.</strong> £3 once, instead of a monthly subscription for something you need a few times a year.</li>
+<li><strong>Checked before you pay.</strong> The free preview shows the transactions found, the totals, and whether the balances add up to the penny.</li>
+<li><strong>Clean columns.</strong> Date, description, money in, money out, a signed amount and the balance, with real dates and numbers that Excel can sort and total.</li>
+</ul></section>
+
+<section aria-labelledby="how-h"><h2 id="how-h">How it works</h2>
+<ol>
+<li>Download your statement as a PDF from your online banking.</li>
+<li>Choose it above. It is read in this browser, and you see a preview straight away.</li>
+<li>Pay £3 by card with Revolut's secure checkout.</li>
+<li>Download Excel and CSV. Then clear it from this browser with one click.</li>
+</ol></section>
+
+<section aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>
+<h3>Is my statement uploaded?</h3>
+<p>No. The converter reads your PDF in your own browser, on your device. The statement is never sent to us or stored by us. Only the payment goes through Revolut, and the payment carries no statement data.</p>
+<h3>Which banks does it work with?</h3>
+<p>It reads text-based PDF statements downloaded from online banking, with a table of dates, descriptions and amounts. Many UK bank and card layouts work. Try yours: the preview is free, and you only pay once you can see your transactions read correctly.</p>
+<h3>What do I get?</h3>
+<p>An Excel file (.xlsx) and a CSV file with one row per transaction: date, description, money in, money out, a signed amount and the running balance where the statement shows one. A summary sheet shows the totals and the balance check.</p>
+<h3>How much does it cost?</h3>
+<p>£3 per statement, paid once by card through Revolut. No subscription, no account and nothing renews. Heedifi Ltd is not VAT registered, so there is no VAT to add.</p>
+<h3>What if it gets something wrong?</h3>
+<p>Before you pay, the preview shows the number of transactions, the totals and whether the opening balance plus money in minus money out equals the closing balance. If your file is wrong or won't open, email info@heedifi.com within 14 days for a full refund.</p>
+<h3>Can it read scanned or photographed statements?</h3>
+<p>No. A scanned page is a picture with no text in it. Download the statement as a PDF from your online banking instead.</p>
+<h3>Does it work with a password-protected PDF?</h3>
+<p>Yes. Enter the password in the converter; it is used in your browser only.</p>
+</section>
+
+<section aria-labelledby="more-h"><h2 id="more-h">Need your transactions sorted for a tax return?</h2>
+<p><a href="/">StatementSort</a> also sorts each transaction into Self Assessment expense categories for sole traders and landlords (SA103 and SA105), from £9 a statement.</p></section>
+</div>
+</main>
+
+<footer><div class="wrap wide">
+<div class="foot-grid">
+<div>
+<p class="foot-brand"><img src="/img/mark.svg" alt="" width="28" height="28">StatementSort</p>
+<p>StatementSort is not tax advice. It is not HMRC-recognised software and is not affiliated with, endorsed by or part of HMRC or any government body.</p>
+</div>
+<div>
+<p class="foot-h">StatementSort</p>
+<ul class="foot-links"><li><a href="/">StatementSort home</a></li><li><a href="/mtd-deadlines/">MTD quarterly deadlines</a></li><li><a href="/sa103-expense-categories/">SA103 expense categories</a></li><li><a href="/sa105-expense-categories/">SA105 expense categories</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+</div>
+<div>
+<p class="foot-h">Company</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/terms.html">Terms</a></li><li><a href="https://registerready.heedifi.com/">RegisterReady, also by Heedifi</a></li><li><a href="https://labs.heedifi.com/director-deadlines/">Company filing deadlines checker</a></li></ul>
+</div>
+</div>
+<div class="foot-legal">
+<p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p>
+</div>
+</div></footer>
+<script type="module" src="/js/convert.js"></script>
+<script defer src="/js/funnel.js" data-site="ss"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "228b13600c8a42739315859d781ea232"}'></script>
+</body>
+</html>

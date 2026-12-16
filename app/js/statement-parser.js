@@ -70,6 +70,7 @@ const COL_TESTS = [
   ['in', /\b(paid in|money in|payments? in|deposits?|credits?|in|receipts?|received)\b/i],
   ['date', /\bdate\b/i],
   ['desc', /\b(description|details|transaction|particulars|narrative|payment type|reference|type)\b/i],
+  ['amt', /\b(amount|value)\b/i],
 ];
 
 function classifyHeaderCell(text) {
@@ -86,6 +87,9 @@ export function detectHeader(line) {
     const k = classifyHeaderCell(c.text);
     if (k && !cols[k]) cols[k] = { x0: c.x0, x1: c.x1, label: c.text };
   }
+  // a single signed amount column (Monzo, Starling and others): positive = in, negative = out
+  if (!cols.in && !cols.out && cols.amt) { cols.in = cols.amt; cols.signed = true; }
+  delete cols.amt;
   if (!cols.date || !cols.bal || !(cols.in || cols.out)) return null;
   if (!cols.desc) {
     // description column is whatever sits between date and the first money column
