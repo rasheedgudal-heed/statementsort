@@ -1,0 +1,19 @@
+/* Bank statement converter (/bank-statement-converter/) */
+.cv-box{background:#fff;border:1px solid var(--line,#e4e0d6);border-radius:var(--r,.75rem);padding:1.4rem 1.3rem;margin:1rem 0}
+.cv-drop{display:flex;flex-direction:column;gap:.3rem;align-items:center;justify-content:center;text-align:center;border:2px dashed #9fb3d6;border-radius:var(--r,.75rem);padding:2rem 1rem;cursor:pointer;background:#f6f8fc}
+.cv-drop.over{background:#e8eefa;border-color:#1f3f7a}
+.cv-drop strong{font-size:1.1rem}
+.cv-file{margin:.8rem 0}
+.cv-pw{margin:.6rem 0}.cv-pw label{display:block;font-weight:600}
+.cv-pw input{font:inherit;padding:.5rem .6rem;border:1px solid var(--line-2,#ccc);border-radius:6px}
+.cv-status{min-height:1.2em;margin:.6rem 0 0}
+.cv-msg{border-radius:8px;padding:.7rem .9rem;margin:.8rem 0;border:1px solid}
+.cv-msg p{margin:.2rem 0 0}
+.cv-ok{background:#eef8f1;border-color:#b7dfc4}.cv-warn{background:#fff7e6;border-color:#f0d28a}
+.cv-info{background:#eef3fb;border-color:#bfd0ee}.cv-error{background:#fdeeee;border-color:#efb7b7}
+.cv-facts{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.cv-table td.num,.cv-table th:nth-child(n+3){text-align:right;white-space:nowrap}
+.cv-more td{text-align:center;font-style:italic;color:var(--muted,#5a616b)}
+.cv-pay{margin:1.2rem 0 .4rem}
+.cv-dl{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
