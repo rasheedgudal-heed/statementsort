@@ -17,3 +17,12 @@
 .cv-pay{margin:1.2rem 0 .4rem}
 .cv-dl{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cv-fmt{margin:1rem 0 0}.cv-fmt label{display:block;font-weight:600;margin-bottom:.25rem}
+.cv-fmt select,.cv-code input{font:inherit;padding:.5rem .6rem;border:1px solid var(--line-2,#ccc);border-radius:6px;max-width:100%}
+.cv-code{margin:1rem 0;border-top:1px solid var(--line,#e4e0d6);padding-top:.8rem}
+.cv-code summary{cursor:pointer;font-weight:600}
+.cv-code label{display:block;margin:.6rem 0 .25rem}
+.cv-code-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.cv-code input{min-width:16rem;text-transform:uppercase;letter-spacing:.04em}
+.cv-pack{background:#f6f8fc;border:1px solid #bfd0ee;border-radius:var(--r,.75rem);padding:1.2rem 1.3rem;margin:1.5rem 0}
+.cv-pack h2{margin-top:0}
