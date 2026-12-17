@@ -10,6 +10,8 @@ import { formatDateUK, excelSerial } from '/app/js/dates.js';
 
 const API = 'https://heedifi-api.heedifi.workers.dev';
 const PLAN = 'ss_convert';
+const PACK_PLAN = 'ss_convert_20';
+const PACK_KEY = 'heedifi_convert_pack';
 const PREVIEW_ROWS = 5;
 const ST_KEY = 'heedifi_convert_statement';
 const KEY_PREFIX = 'heedifi_convert_key:';
@@ -146,10 +148,30 @@ function previewView(st) {
   });
   const again = el('button', { type: 'button', class: 'linkbtn', text: 'Choose a different statement' });
   again.addEventListener('click', () => view(uploadView()));
+  // Bookkeeper pack: spend one credit on this statement (only once the preview has read it).
+  const code = el('input', { type: 'text', id: 'cv-code', autocomplete: 'off', spellcheck: 'false', placeholder: 'XXXXX-XXXXX-XXXXX-XXXXX', value: (() => { try { return localStorage.getItem(PACK_KEY) || ''; } catch (e) { return ''; } })() });
+  const use = el('button', { type: 'button', class: 'btn btn-secondary', text: 'Use 1 credit' });
+  const packStatus = el('p', { class: 'cv-status', role: 'status', 'aria-live': 'polite' });
+  use.addEventListener('click', async () => {
+    const v = code.value.trim();
+    if (!v) { packStatus.textContent = 'Enter the code from your pack email.'; return; }
+    use.disabled = true; packStatus.textContent = 'Checking your code…';
+    try {
+      const r = await fetch(`${API}/convert/pack/use`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', body: JSON.stringify({ code: v }) });
+      const d = await r.json().catch(() => null);
+      if (!r.ok || !d || !d.ok) { use.disabled = false; packStatus.textContent = (d && d.message) || 'That code did not work. Please try again.'; return; }
+      try { localStorage.setItem(PACK_KEY, v); } catch (e) { /* private mode */ }
+      track('pack_credit_used', PACK_PLAN);
+      view(downloadView(st, null, d));
+    } catch (e) { use.disabled = false; packStatus.textContent = 'We could not check your code. Please try again.'; }
+  });
+  const packBox = el('details', { class: 'cv-code', open: code.value ? true : null },
+    el('summary', { text: 'Have a pack code? Use a credit instead' }),
+    el('label', { for: 'cv-code', text: 'Pack code (from your email)' }), el('div', { class: 'cv-code-row' }, code, use), packStatus);
   return el('div', { class: 'cv-preview' },
     el('h3', { text: st.sourceName }), summary(st), table(st.transactions.slice(0, PREVIEW_ROWS), st.transactions.length - PREVIEW_ROWS),
     el('div', { class: 'cv-pay' }, pay, el('p', { class: 'fine' }, 'One payment, no subscription, no account. Secure card payment by Revolut. Full refund on request within 14 days if the file is wrong or won\'t open. ', el('a', { href: '/terms.html#converter', text: 'Terms' }), '.'), status),
-    el('p', null, again));
+    packBox, el('p', null, again));
 }
 
 // ---------------------------------------------------------------- after payment
@@ -183,10 +205,37 @@ function csvCell(v) {
   return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
 }
 const dec = (p) => (p / 100).toFixed(2);
-function buildCsv(st) {
-  const rows = [['Date', 'Description', 'Money in', 'Money out', 'Amount', 'Balance']];
-  for (const t of st.transactions) rows.push([t.date ? formatDateUK(t.date) : '', t.description, t.inPence ? dec(t.inPence) : '', t.outPence ? dec(t.outPence) : '', dec((t.inPence || 0) - (t.outPence || 0)), t.balancePence !== null && t.balancePence !== undefined ? dec(t.balancePence) : '']);
-  return '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+// CSV layouts, checked 17 Dec 2026 against each tool's own help page:
+// Xero (central.xero.com "Import a bank statement in CSV format"): one signed Amount column, header row
+//   allowed, DD/MM/YYYY; fields Date, Amount, Payee, Description, Reference.
+// QuickBooks Online (Intuit "Format CSV files in Excel to get bank transactions into QuickBooks"):
+//   3-column Date, Description, Amount; payments negative; dd/mm/yyyy recommended.
+// FreeAgent ("Format a CSV file to upload a bank statement"): NO header row; dd/mm/yyyy, Amount
+//   (money out negative, no commas), Description; no quote marks, one line per description.
+const amt = (t) => dec((t.inPence || 0) - (t.outPence || 0));
+const ukDate = (t) => (t.date ? formatDateUK(t.date) : '');
+const bal = (t) => (t.balancePence !== null && t.balancePence !== undefined ? dec(t.balancePence) : '');
+export const CSV_PRESETS = {
+  standard: { label: 'Standard (all columns)', suffix: '', header: ['Date', 'Description', 'Money in', 'Money out', 'Amount', 'Balance'],
+    row: (t) => [ukDate(t), t.description, t.inPence ? dec(t.inPence) : '', t.outPence ? dec(t.outPence) : '', amt(t), bal(t)] },
+  xero: { label: 'Xero bank statement import', suffix: '-xero', header: ['Date', 'Amount', 'Payee', 'Description', 'Reference'],
+    row: (t) => [ukDate(t), amt(t), t.description.slice(0, 255), t.description, ''] },
+  qbo: { label: 'QuickBooks Online (3-column)', suffix: '-quickbooks', header: ['Date', 'Description', 'Amount'],
+    row: (t) => [ukDate(t), t.description, amt(t)] },
+  freeagent: { label: 'FreeAgent bank statement upload', suffix: '-freeagent', header: null, plain: true,
+    row: (t) => [ukDate(t), amt(t), freeAgentText(t.description)] },
+};
+// FreeAgent rejects quote marks and line breaks; commas would split the column, so they become spaces.
+function freeAgentText(v) {
+  return String(v ?? '').replace(/["\r\n,]+/g, ' ').replace(/^[=+@\t]+/, '').replace(/\s+/g, ' ').trim();
+}
+function buildCsv(st, preset = 'standard') {
+  const p = CSV_PRESETS[preset] || CSV_PRESETS.standard;
+  const rows = st.transactions.map(p.row);
+  if (p.header) rows.unshift(p.header);
+  const body = rows.map((r) => (p.plain ? r.join(',') : r.map(csvCell).join(','))).join('\r\n') + '\r\n';
+  // The byte-order mark helps Excel read £ and accents; import tools can take it as part of the first header.
+  return preset === 'standard' ? '﻿' + body : body;
 }
 async function buildXlsx(st) {
   const XLSX = await import('/app/vendor/xlsx/xlsx.mjs');
@@ -219,16 +268,20 @@ function save(blob, name) {
   document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
-function downloadView(st, c) {
+function downloadView(st, c, pack) {
   const status = el('p', { class: 'cv-status', role: 'status', 'aria-live': 'polite' });
+  const fmt = el('select', { id: 'cv-fmt' }, Object.entries(CSV_PRESETS).map(([k, p]) => el('option', { value: k, text: p.label })));
   const x = el('button', { type: 'button', class: 'btn btn-primary btn-lg', text: 'Download Excel (.xlsx)' });
   const v = el('button', { type: 'button', class: 'btn btn-secondary btn-lg', text: 'Download CSV' });
   x.addEventListener('click', async () => { x.disabled = true; try { save(new Blob([await buildXlsx(st)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${baseName(st.sourceName)}.xlsx`); status.textContent = 'Excel file downloaded.'; track('download', 'xlsx'); } catch (e) { console.error(e); status.textContent = 'The Excel file could not be made. Try the CSV.'; } x.disabled = false; });
-  v.addEventListener('click', () => { save(new Blob([buildCsv(st)], { type: 'text/csv;charset=utf-8' }), `${baseName(st.sourceName)}.csv`); status.textContent = 'CSV file downloaded.'; track('download', 'csv'); });
+  v.addEventListener('click', () => { const k = fmt.value; save(new Blob([buildCsv(st, k)], { type: 'text/csv;charset=utf-8' }), `${baseName(st.sourceName)}${CSV_PRESETS[k].suffix}.csv`); status.textContent = 'CSV file downloaded.'; track('download', k === 'standard' ? 'csv' : `csv_${k}`); });
   const done = el('button', { type: 'button', class: 'linkbtn', text: 'Finished: clear it from this browser' });
   done.addEventListener('click', () => { cleanup(c); view(el('div', null, note('ok', 'Cleared', 'Nothing about your statement is left in this browser.')), uploadView()); });
-  return el('div', { class: 'cv-done' }, note('ok', 'Paid: your files are ready', 'They are made here in your browser. You can download them again from this page for 24 hours.'),
-    summary(st), el('div', { class: 'cv-dl' }, x, v), status, el('p', null, done));
+  const head = pack
+    ? note('ok', 'Your files are ready', `1 credit used. ${pack.left} of ${pack.credits} left on your pack. The files are made here in your browser: download them before you leave this page.`)
+    : note('ok', 'Paid: your files are ready', 'They are made here in your browser. You can download them again from this page for 24 hours.');
+  return el('div', { class: 'cv-done' }, head,
+    summary(st), el('div', { class: 'cv-fmt' }, el('label', { for: 'cv-fmt', text: 'CSV layout' }), fmt), el('div', { class: 'cv-dl' }, x, v), status, el('p', null, done));
 }
 
 async function resume(c) {
@@ -243,8 +296,33 @@ async function resume(c) {
   view(uploadView(note('info', 'Paid: add your statement again', 'For your privacy we only kept it in the tab you paid from. Choose the same PDF and your downloads appear straight away.'), (st) => downloadView(st, c)));
 }
 
+async function buyPack(btn, status) {
+  btn.disabled = true; status.textContent = 'Opening secure checkout…';
+  track('checkout_clicked', PACK_PLAN);
+  try {
+    const q = new URLSearchParams(location.search);
+    const body = { plan: PACK_PLAN, utm_source: q.get('utm_source') || null, utm_medium: q.get('utm_medium') || null, utm_campaign: q.get('utm_campaign') || null };
+    const r = await fetch(`${API}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', body: JSON.stringify(body) });
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d || !d.checkout_url) throw new Error('checkout');
+    location.href = d.checkout_url;
+  } catch (e) {
+    btn.disabled = false; status.textContent = 'Checkout could not open. Please try again, or email info@heedifi.com.';
+  }
+}
+function initPackBox() {
+  const btn = document.getElementById('cv-pack-buy');
+  const status = document.getElementById('cv-pack-status');
+  if (btn && status) btn.addEventListener('click', () => buyPack(btn, status));
+}
+
 function init() {
   expireOldKeys();
+  initPackBox();
+  if (new URLSearchParams(location.search).get('pack') === 'paid') {
+    view(uploadView(note('ok', 'Thanks: your pack code is on its way', 'We have emailed your code to the address you paid with (check spam if it isn\'t there in a few minutes). Choose a statement, check the preview, then enter the code to use a credit.')));
+    return;
+  }
   const c = new URLSearchParams(location.search).get('c');
   if (c && /^[A-Za-z0-9_-]{8,40}$/.test(c)) resume(c); else view(uploadView());
 }
